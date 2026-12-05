@@ -1,23 +1,24 @@
 {
-  "ts": "2026-12-05T07:16:20.228Z",
+  "ts": "2026-12-05T20:20:30.096Z",
   "generatedFrom": "synth-log.jsonl+corpus/synth-open.jsonl",
   "summary": {
-    "total": 12526,
+    "total": 12574,
     "shown": 800,
-    "logCount": 78,
-    "corpusCount": 12505,
+    "logCount": 80,
+    "corpusCount": 12550,
     "bySource": {
-      "llm-synth:groq:verify_agree": 707,
+      "llm-synth:groq:verify_agree": 705,
       "llm-synth:groq:arbitrate_agree": 15,
-      "judges_disagree_with_gold": 22,
-      "verify_agree": 55,
-      "arbitrate_agree": 1
+      "judges_disagree_with_gold": 24,
+      "arbitrate_agree": 4,
+      "verify_agree": 51,
+      "no_consensus": 1
     }
   },
   "entries": [
     {
-      "ts": "2026-12-05T07:16:19.603Z",
-      "text": "予定が重なり、家事と仕事をこなして忙しい。",
+      "ts": "2026-12-05T20:20:29.212Z",
+      "text": "日常の予定が詰まって忙しい。",
       "surface": "忙しい",
       "candidates": [
         "いそがしい",
@@ -35,8 +36,8 @@
       "note": "仕事・予定・日常の忙しさ"
     },
     {
-      "ts": "2026-12-05T07:16:17.108Z",
-      "text": "仕事の合間に、電話を受けて忙しいと感じた。",
+      "ts": "2026-12-05T20:20:26.656Z",
+      "text": "仕事が山積みで忙しい。",
       "surface": "忙しい",
       "candidates": [
         "いそがしい",
@@ -54,8 +55,8 @@
       "note": "仕事・予定・日常の忙しさ"
     },
     {
-      "ts": "2026-12-05T07:16:12.247Z",
-      "text": "永遠のテーマを掲げた彼女の講演は、聴衆を魅了した。",
+      "ts": "2026-12-05T20:20:21.747Z",
+      "text": "永遠に終わらない音楽を聴くと、心が静かに揺れる。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -73,8 +74,8 @@
       "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
     },
     {
-      "ts": "2026-12-05T07:16:09.582Z",
-      "text": "彼は永遠に終わらない時間の中で、静かに考えていた。",
+      "ts": "2026-12-05T20:20:19.286Z",
+      "text": "永遠のテーマを考えると、日常の中に小さな喜びが溢れ出す。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -92,8 +93,8 @@
       "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
     },
     {
-      "ts": "2026-12-05T07:16:04.572Z",
-      "text": "カレーに唐辛子を入れたら、辛い味が増した。",
+      "ts": "2026-12-05T20:20:14.241Z",
+      "text": "辛い味のカレーが食べたい。",
       "surface": "辛い",
       "candidates": [
         "からい",
@@ -111,8 +112,8 @@
       "note": "ラーメン・カレー・味・唐辛子"
     },
     {
-      "ts": "2026-12-05T07:16:02.076Z",
-      "text": "ラーメンを食べたら、辛いと感じた。",
+      "ts": "2026-12-05T20:20:11.877Z",
+      "text": "辛いラーメンが好きだ。",
       "surface": "辛い",
       "candidates": [
         "からい",
@@ -130,8 +131,8 @@
       "note": "ラーメン・カレー・味・唐辛子"
     },
     {
-      "ts": "2026-12-05T07:15:57.090Z",
-      "text": "金融市場の動向は国内外の経済指標と密接に連動している。",
+      "ts": "2026-12-05T20:20:06.725Z",
+      "text": "規模の大きい金融市場は、世界の資金フローを左右する重要な指標だ。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -149,8 +150,8 @@
       "note": "株式・規模・経済・金融の文脈"
     },
     {
-      "ts": "2026-12-05T07:15:54.662Z",
-      "text": "株式市場の規模は年々拡大し、経済成長を支えている。",
+      "ts": "2026-12-05T20:20:04.364Z",
+      "text": "株式市場は日々の経済動向を反映し、投資家の期待を揺るがす。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -168,8 +169,29 @@
       "note": "株式・規模・経済・金融の文脈"
     },
     {
-      "ts": "2026-12-05T07:15:49.592Z",
-      "text": "角が生えるたび、角の風が吹く。",
+      "ts": "2026-12-05T20:19:59.348Z",
+      "text": "角が生えると、風が通りやすくなる。",
+      "surface": "角",
+      "candidates": [
+        "かく",
+        "かど",
+        "すみ",
+        "つの"
+      ],
+      "gold": "つの",
+      "verify_guess": "かど",
+      "arbitrate_guess": "かど",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "かど",
+      "arb_raw": "かど",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": ""
+    },
+    {
+      "ts": "2026-12-05T20:19:54.212Z",
+      "text": "牛の角が光っている。",
       "surface": "角",
       "candidates": [
         "かく",
@@ -189,29 +211,8 @@
       "note": "牛の角／角が生える（つの）"
     },
     {
-      "ts": "2026-12-05T07:15:47.392Z",
-      "text": "牛の角が生えると、角の音が響く。",
-      "surface": "角",
-      "candidates": [
-        "かく",
-        "かど",
-        "すみ",
-        "つの"
-      ],
-      "gold": "つの",
-      "verify_guess": "つの",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "つの",
-      "arb_raw": "",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": "牛の角／角が生える（つの）"
-    },
-    {
-      "ts": "2026-12-05T07:15:42.148Z",
-      "text": "角を曲がると、そこに広がる花畑が春の香りを運んでくる。",
+      "ts": "2026-12-05T20:19:49.290Z",
+      "text": "角を曲がると、静かな公園に出会った。",
       "surface": "角",
       "candidates": [
         "かく",
@@ -231,8 +232,8 @@
       "note": "街角／角を曲がる（かど）"
     },
     {
-      "ts": "2026-12-05T07:15:37.088Z",
-      "text": "風呂に入ると、心と体がリフレッシュする。",
+      "ts": "2026-12-05T20:19:44.430Z",
+      "text": "風呂に入るときは、必ずタオルを持って行く。",
       "surface": "入る",
       "candidates": [
         "いる",
@@ -250,8 +251,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:15:32.098Z",
-      "text": "部屋に入ると、静かな時間が始まる。",
+      "ts": "2026-12-05T20:19:39.379Z",
+      "text": "私は部屋に入るとき、鍵を忘れない。",
       "surface": "入る",
       "candidates": [
         "いる",
@@ -269,8 +270,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:15:24.856Z",
-      "text": "新しい仲間に入ると、すぐに歓迎される。",
+      "ts": "2026-12-05T20:19:31.682Z",
+      "text": "彼の提案は気に入ると、すぐにプロジェクトに入る。",
       "surface": "入る",
       "candidates": [
         "いる",
@@ -288,8 +289,8 @@
       "note": "気に入る／手に入る／仲間に入る（いる）"
     },
     {
-      "ts": "2026-12-05T07:15:22.275Z",
-      "text": "彼の提案はすぐに気に入る人が多かった。",
+      "ts": "2026-12-05T20:19:29.288Z",
+      "text": "新しいゲームを手に入ると、すぐに友達と仲間に入る。",
       "surface": "入る",
       "candidates": [
         "いる",
@@ -299,7 +300,7 @@
       "verify_guess": "いる",
       "arbitrate_guess": null,
       "source": "verify_agree",
-      "verify_raw": "いる",
+      "verify_raw": "はいる",
       "arb_raw": "",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
@@ -307,8 +308,8 @@
       "note": "気に入る／手に入る／仲間に入る（いる）"
     },
     {
-      "ts": "2026-12-05T07:15:17.078Z",
-      "text": "運命を引き受ける慣用（しょう）を背負っ、彼は静かに歩み続けた。",
+      "ts": "2026-12-05T20:19:24.303Z",
+      "text": "運命を引き受ける慣用（しょう）を背負っ、未来を切り拓く。",
       "surface": "背負っ",
       "candidates": [
         "せおっ",
@@ -326,8 +327,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:15:12.023Z",
-      "text": "彼は会社の将来を背負っ、明日への挑戦に立ち向かう。",
+      "ts": "2026-12-05T20:19:19.166Z",
+      "text": "私は会社の将来を背負っ、明日への道を照らす。",
       "surface": "背負っ",
       "candidates": [
         "せおっ",
@@ -345,8 +346,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:15:04.729Z",
-      "text": "荷物を背負っで運ぶと肩に負担がかかる。",
+      "ts": "2026-12-05T20:19:11.799Z",
+      "text": "荷物を背負っ、子供に笑顔を届ける。",
       "surface": "背負っ",
       "candidates": [
         "せおっ",
@@ -364,8 +365,8 @@
       "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
     },
     {
-      "ts": "2026-12-05T07:15:02.095Z",
-      "text": "リュックの背負っで子どもを背中に載せる。",
+      "ts": "2026-12-05T20:19:09.322Z",
+      "text": "リュックを背負っ、道を歩く。",
       "surface": "背負っ",
       "candidates": [
         "せおっ",
@@ -383,8 +384,8 @@
       "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
     },
     {
-      "ts": "2026-12-05T07:14:57.107Z",
-      "text": "明日、友だちと一緒に行く",
+      "ts": "2026-12-05T20:19:04.388Z",
+      "text": "彼は学校へ行く。",
       "surface": "行く",
       "candidates": [
         "いく",
@@ -402,8 +403,8 @@
       "note": "学校へ行く／明日行く（日常のいく）"
     },
     {
-      "ts": "2026-12-05T07:14:54.510Z",
-      "text": "私は学校へ行く",
+      "ts": "2026-12-05T20:19:01.621Z",
+      "text": "私は明日行く。",
       "surface": "行く",
       "candidates": [
         "いく",
@@ -421,8 +422,8 @@
       "note": "学校へ行く／明日行く（日常のいく）"
     },
     {
-      "ts": "2026-12-05T07:14:49.690Z",
-      "text": "時が行くとき、心は静かにゆく。",
+      "ts": "2026-12-05T20:18:56.730Z",
+      "text": "時が行く音色は、古い歌の余韻を残す。",
       "surface": "行く",
       "candidates": [
         "いく",
@@ -430,56 +431,56 @@
       ],
       "gold": "ゆく",
       "verify_guess": "いく",
-      "arbitrate_guess": "いく",
-      "source": "judges_disagree_with_gold",
-      "verify_raw": "いく",
-      "arb_raw": "いく",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": ""
-    },
-    {
-      "ts": "2026-12-05T07:14:42.227Z",
-      "text": "蓋が開くと、香りが室内にあく。",
-      "surface": "開く",
-      "candidates": [
-        "あく",
-        "ひらく"
-      ],
-      "gold": "あく",
-      "verify_guess": "ひらく",
-      "arbitrate_guess": "ひらく",
-      "source": "judges_disagree_with_gold",
-      "verify_raw": "ひらく",
-      "arb_raw": "ひらく",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": ""
-    },
-    {
-      "ts": "2026-12-05T07:14:37.493Z",
-      "text": "ドアが開くと、光が室内にあく。",
-      "surface": "開く",
-      "candidates": [
-        "あく",
-        "ひらく"
-      ],
-      "gold": "あく",
-      "verify_guess": "ひらく",
-      "arbitrate_guess": "あく",
+      "arbitrate_guess": "ゆく",
       "source": "arbitrate_agree",
-      "verify_raw": "ひらく",
-      "arb_raw": "あく",
+      "verify_raw": "いく",
+      "arb_raw": "ゆく",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": "時が行く／行く末／文語・歌詞寄りのゆく"
+    },
+    {
+      "ts": "2026-12-05T20:18:49.323Z",
+      "text": "雨上がりの窓が開くと、ドアが開く音が静かに響いた。",
+      "surface": "開く",
+      "candidates": [
+        "あく",
+        "ひらく"
+      ],
+      "gold": "あく",
+      "verify_guess": "あく",
+      "arbitrate_guess": null,
+      "source": "verify_agree",
+      "verify_raw": "あく",
+      "arb_raw": "",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
       "note": "ドアが開く／蓋が開く（あく・自動）"
     },
     {
-      "ts": "2026-12-05T07:14:29.757Z",
-      "text": "店を開くと、朝の光が店内に差し込む。",
+      "ts": "2026-12-05T20:18:46.779Z",
+      "text": "雨上がりの窓が開くと、風がすっきりと入ってくる。",
+      "surface": "開く",
+      "candidates": [
+        "あく",
+        "ひらく"
+      ],
+      "gold": "あく",
+      "verify_guess": "あく",
+      "arbitrate_guess": null,
+      "source": "verify_agree",
+      "verify_raw": "あく",
+      "arb_raw": "",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": "ドアが開く／蓋が開く（あく・自動）"
+    },
+    {
+      "ts": "2026-12-05T20:18:41.671Z",
+      "text": "店を開く前に、明け方の静かな街を歩いた。",
       "surface": "開く",
       "candidates": [
         "あく",
@@ -497,8 +498,8 @@
       "note": "本を開く／店を開く／会議を開く（ひらく）"
     },
     {
-      "ts": "2026-12-05T07:14:27.060Z",
-      "text": "今日は本を開くと、物語の世界が広がった。",
+      "ts": "2026-12-05T20:18:39.325Z",
+      "text": "本を開くと、古い手紙の香りが漂った。",
       "surface": "開く",
       "candidates": [
         "あく",
@@ -516,8 +517,8 @@
       "note": "本を開く／店を開く／会議を開く（ひらく）"
     },
     {
-      "ts": "2026-12-05T07:14:22.217Z",
-      "text": "彼は詩の朗読を終えたあと、静かにテキストの一行だけ書くと宣言した。",
+      "ts": "2026-12-05T20:18:34.179Z",
+      "text": "テキストの一行にすべての情報を詰め込むのは難しい。",
       "surface": "一行",
       "candidates": [
         "いちぎょう",
@@ -535,8 +536,8 @@
       "note": "一行だけ書く／テキストの一行（いちぎょう）"
     },
     {
-      "ts": "2026-12-05T07:14:19.562Z",
-      "text": "私は課題の提出で、テキストの一行だけ書くことにした。",
+      "ts": "2026-12-05T20:18:31.663Z",
+      "text": "授業の課題は一行だけ書くと、簡潔さが評価される。",
       "surface": "一行",
       "candidates": [
         "いちぎょう",
@@ -554,8 +555,8 @@
       "note": "一行だけ書く／テキストの一行（いちぎょう）"
     },
     {
-      "ts": "2026-12-05T07:14:14.675Z",
-      "text": "観光客の一行が到着した瞬間、ホテルのフロントで拍手が起きた。",
+      "ts": "2026-12-05T20:18:26.838Z",
+      "text": "一行が到着したとき、祭壇の前で静かに祈りを捧げた。",
       "surface": "一行",
       "candidates": [
         "いちぎょう",
@@ -573,8 +574,8 @@
       "note": "観光客の一行／一行が到着した（いっこう）"
     },
     {
-      "ts": "2026-12-05T07:14:12.052Z",
-      "text": "観光客の一行が到着したとき、空港は歓声で溢れた。",
+      "ts": "2026-12-05T20:18:24.396Z",
+      "text": "観光客の一行が、静かな寺院へと足を踏み入れた。",
       "surface": "一行",
       "candidates": [
         "いちぎょう",
@@ -592,8 +593,8 @@
       "note": "観光客の一行／一行が到着した（いっこう）"
     },
     {
-      "ts": "2026-12-05T07:14:07.158Z",
-      "text": "彼は人気者で、毎回ファンが列を作る。",
+      "ts": "2026-12-05T20:18:19.303Z",
+      "text": "人気者の彼女は、イベントでファンから大きな拍手を受けた。",
       "surface": "人気",
       "candidates": [
         "じんき",
@@ -613,8 +614,8 @@
       "note": "人気が高い／人気者（にんき）"
     },
     {
-      "ts": "2026-12-05T07:14:04.686Z",
-      "text": "人気が高い彼の歌は、会場を熱狂させた。",
+      "ts": "2026-12-05T20:18:16.859Z",
+      "text": "彼はSNSで人気が高いと評判で、毎日新作を投稿している。",
       "surface": "人気",
       "candidates": [
         "じんき",
@@ -634,8 +635,8 @@
       "note": "人気が高い／人気者（にんき）"
     },
     {
-      "ts": "2026-12-05T07:13:59.578Z",
-      "text": "夜、人気がない夜道で、ひとけの風が吹く。",
+      "ts": "2026-12-05T20:18:11.681Z",
+      "text": "一竹の光が、人気がない夜道を照らす。",
       "surface": "人気",
       "candidates": [
         "じんき",
@@ -655,8 +656,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:54.563Z",
-      "text": "人気のない道を歩くと、ひとけの静寂が広がる。",
+      "ts": "2026-12-05T20:18:06.793Z",
+      "text": "一竹のように静かな人気のない道を歩く。",
       "surface": "人気",
       "candidates": [
         "じんき",
@@ -666,37 +667,18 @@
       ],
       "gold": "ひとけ",
       "verify_guess": "にんき",
-      "arbitrate_guess": "にんき",
-      "source": "judges_disagree_with_gold",
+      "arbitrate_guess": "ひとけ",
+      "source": "arbitrate_agree",
       "verify_raw": "にんき",
-      "arb_raw": "にんき",
+      "arb_raw": "ひとけ",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
-      "note": ""
+      "note": "人気のない道／人気がない夜道（人の気配）"
     },
     {
-      "ts": "2026-12-05T07:13:47.037Z",
-      "text": "そのプロジェクトは丸一日かかると予想した。",
-      "surface": "一日",
-      "candidates": [
-        "いちにち",
-        "ついたち"
-      ],
-      "gold": "いちにち",
-      "verify_guess": "いちにち",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "いちにち",
-      "arb_raw": "",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": "一日中／丸一日かかる（いちにち）"
-    },
-    {
-      "ts": "2026-12-05T07:13:42.119Z",
-      "text": "毎月一日、朝日が昇るときに散歩に出かける。",
+      "ts": "2026-12-05T20:17:56.826Z",
+      "text": "毎月一日、彼は図書館で静かな時間を過ごす。",
       "surface": "一日",
       "candidates": [
         "いちにち",
@@ -714,8 +696,8 @@
       "note": "毎月一日／月の初日（ついたち）"
     },
     {
-      "ts": "2026-12-05T07:13:37.134Z",
-      "text": "上手から登場（かみて）すると、観客は歓声を上げた。",
+      "ts": "2026-12-05T20:17:51.896Z",
+      "text": "上手から登場し、観客の心を打つ演技を披露した。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -724,19 +706,19 @@
         "じょうず"
       ],
       "gold": "かみて",
-      "verify_guess": "かみて",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "かみて",
-      "arb_raw": "",
+      "verify_guess": "うわて",
+      "arbitrate_guess": "じょうず",
+      "source": "no_consensus",
+      "verify_raw": "うわて",
+      "arb_raw": "じょうず",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
-      "note": "舞台の上手で堂々と／上手から登場（かみて）"
+      "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:34.737Z",
-      "text": "舞台の上手で堂々と、観客を魅了した。",
+      "ts": "2026-12-05T20:17:46.928Z",
+      "text": "舞台の上手で堂々と歌い、観客を魅了した。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -756,8 +738,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:27.110Z",
-      "text": "劇場の上手側に立つと、照明と音響の調和がすぐに感じられる。",
+      "ts": "2026-12-05T20:17:39.270Z",
+      "text": "劇場の上手側では、照明の調整を担当している。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -777,8 +759,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:22.240Z",
-      "text": "舞台の上手で、観客の熱狂を静かに受け止める。",
+      "ts": "2026-12-05T20:17:34.388Z",
+      "text": "舞台の上手は、観客に近い場所で演者の動きを観察する。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -798,8 +780,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:14.728Z",
-      "text": "相撲の上手がうわてを揺らしながら土俵を歩く姿は圧巻だ。",
+      "ts": "2026-12-05T20:17:26.716Z",
+      "text": "相撲の上手は、土俵を守りながら力を振り分ける。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -819,8 +801,8 @@
       "note": "交渉で上手に回る／相撲の上手（うわて）"
     },
     {
-      "ts": "2026-12-05T07:13:12.052Z",
-      "text": "交渉で上手に回ると、相手は思わずうわてを見てしまう。",
+      "ts": "2026-12-05T20:17:24.309Z",
+      "text": "交渉で上手に回ると、相手の要求を無理なく受け入れられる。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -840,8 +822,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:13:04.602Z",
-      "text": "歌が上手だ彼は、コンサートで観客を魅了した。",
+      "ts": "2026-12-05T20:17:16.731Z",
+      "text": "彼は歌が上手だと友人に言われ、合唱団で主役を務めています。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -861,8 +843,8 @@
       "note": "絵が上手／歌が上手だ（技能）"
     },
     {
-      "ts": "2026-12-05T07:13:02.072Z",
-      "text": "絵が上手な彼女は、毎日新しいスケッチを描いている。",
+      "ts": "2026-12-05T20:17:14.278Z",
+      "text": "絵が上手な彼は、休日に自宅で油絵を描くのが好きです。",
       "surface": "上手",
       "candidates": [
         "うわて",
@@ -882,8 +864,8 @@
       "note": "絵が上手／歌が上手だ（技能）"
     },
     {
-      "ts": "2026-12-05T07:12:57.006Z",
-      "text": "今日は明日と比べて天気が良いので散歩に出かけます。",
+      "ts": "2026-12-05T20:17:09.605Z",
+      "text": "今日は家族と一緒に夕食を作り、楽しい時間を過ごします。",
       "surface": "今日",
       "candidates": [
         "きょう",
@@ -903,8 +885,8 @@
       "note": "今日は／明日・昨日と対になる日常のきょう"
     },
     {
-      "ts": "2026-12-05T07:12:54.666Z",
-      "text": "今日、昨日と同じくカフェでランチを楽しみました。",
+      "ts": "2026-12-05T20:17:06.953Z",
+      "text": "今日は忙しいけど、午後に散歩をする予定です。",
       "surface": "今日",
       "candidates": [
         "きょう",
@@ -924,8 +906,8 @@
       "note": "今日は／明日・昨日と対になる日常のきょう"
     },
     {
-      "ts": "2026-12-05T07:12:49.530Z",
-      "text": "今日この頃、友人と週末の計画を立てています。",
+      "ts": "2026-12-05T20:17:01.724Z",
+      "text": "今日では、仕事の合間に短い散歩を楽しんでいる。",
       "surface": "今日",
       "candidates": [
         "きょう",
@@ -945,8 +927,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:12:44.552Z",
-      "text": "今日では、仕事の合間に散歩をすることが多いです。",
+      "ts": "2026-12-05T20:16:56.789Z",
+      "text": "今日この頃、私は新しい趣味に挑戦している。",
       "surface": "今日",
       "candidates": [
         "きょう",
@@ -966,8 +948,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:12:37.112Z",
-      "text": "彼の論文は博士としての研究の深さを示している。",
+      "ts": "2026-12-05T20:16:49.292Z",
+      "text": "博士号を取得した彼は、学位授与式で涙を流した。",
       "surface": "博士",
       "candidates": [
         "はかせ",
@@ -985,46 +967,27 @@
       "note": "博士号／学位／論文"
     },
     {
-      "ts": "2026-12-05T07:12:34.537Z",
-      "text": "私は博士号を取得したとき、学位の意味を深く理解した。",
+      "ts": "2026-12-05T20:16:46.666Z",
+      "text": "私は先週、博士の論文を読み終えた。",
       "surface": "博士",
       "candidates": [
         "はかせ",
         "はくし"
       ],
       "gold": "はくし",
-      "verify_guess": "はくし",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "はくし",
-      "arb_raw": "",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": "博士号／学位／論文"
-    },
-    {
-      "ts": "2026-12-05T07:12:29.838Z",
-      "text": "教授に呼ばれるときは、皆が呼び方としての博士を尊重する。",
-      "surface": "博士",
-      "candidates": [
-        "はかせ",
-        "はくし"
-      ],
-      "gold": "はかせ",
-      "verify_guess": "はくし",
-      "arbitrate_guess": "はくし",
+      "verify_guess": "はかせ",
+      "arbitrate_guess": "はかせ",
       "source": "judges_disagree_with_gold",
-      "verify_raw": "はくし",
-      "arb_raw": "はくし",
+      "verify_raw": "はかせ",
+      "arb_raw": "はかせ",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:12:24.491Z",
-      "text": "彼は物知り博士として知られ、いつも質問に答える。",
+      "ts": "2026-12-05T20:16:39.200Z",
+      "text": "会議の終わりに、博士に質問を投げた。",
       "surface": "博士",
       "candidates": [
         "はかせ",
@@ -1042,8 +1005,27 @@
       "note": "物知り博士／呼び方としての博士"
     },
     {
-      "ts": "2026-12-05T07:12:19.637Z",
-      "text": "どういう風に説明すれば、子どもが興味を持つか分からない。",
+      "ts": "2026-12-05T20:16:36.749Z",
+      "text": "物知り博士が図書館で新しい研究を発表した。",
+      "surface": "博士",
+      "candidates": [
+        "はかせ",
+        "はくし"
+      ],
+      "gold": "はかせ",
+      "verify_guess": "はかせ",
+      "arbitrate_guess": null,
+      "source": "verify_agree",
+      "verify_raw": "はかせ",
+      "arb_raw": "",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": "物知り博士／呼び方としての博士"
+    },
+    {
+      "ts": "2026-12-05T20:16:31.665Z",
+      "text": "どういう風に彼は笑ったか、誰も知れなかった。",
       "surface": "風",
       "candidates": [
         "かぜ",
@@ -1062,8 +1044,8 @@
       "note": "こんな風に／どういう風に書く（様子・やり方）"
     },
     {
-      "ts": "2026-12-05T07:12:17.037Z",
-      "text": "こんな風に手紙を書けば、相手もすぐに返事をくれる。",
+      "ts": "2026-12-05T20:16:29.175Z",
+      "text": "こんな風に雨が降り、街は静かに包まれた。",
       "surface": "風",
       "candidates": [
         "かぜ",
@@ -1082,8 +1064,8 @@
       "note": "こんな風に／どういう風に書く（様子・やり方）"
     },
     {
-      "ts": "2026-12-05T07:12:12.195Z",
-      "text": "風で髪が乱れる瞬間、彼女は笑顔で風に身を任せた。",
+      "ts": "2026-12-05T20:16:24.195Z",
+      "text": "風で髪が乱れる瞬間、夏の海辺は生き生きと輝いた。",
       "surface": "風",
       "candidates": [
         "かぜ",
@@ -1102,8 +1084,8 @@
       "note": "風が吹く／強風／風で髪が乱れる"
     },
     {
-      "ts": "2026-12-05T07:12:09.549Z",
-      "text": "風が吹くと、窓辺の花が揺れ、心も軽やかになる。",
+      "ts": "2026-12-05T20:16:21.698Z",
+      "text": "風が吹くと、木々の葉がさわさわと揺れる。",
       "surface": "風",
       "candidates": [
         "かぜ",
@@ -1122,8 +1104,8 @@
       "note": "風が吹く／強風／風で髪が乱れる"
     },
     {
-      "ts": "2026-12-05T07:12:04.694Z",
-      "text": "表で一覧を整理し、結果をまとめた。",
+      "ts": "2026-12-05T20:16:16.648Z",
+      "text": "グラフと表を並べて比較すると、傾向が明確に見えてくる。",
       "surface": "表",
       "candidates": [
         "おもて",
@@ -1141,8 +1123,8 @@
       "note": "グラフ・データ・一覧・表にまとめる"
     },
     {
-      "ts": "2026-12-05T07:12:02.221Z",
-      "text": "表にデータをまとめて、グラフを作った。",
+      "ts": "2026-12-05T20:16:14.198Z",
+      "text": "この表にデータをまとめると、全体像が一目で分かります。",
       "surface": "表",
       "candidates": [
         "おもて",
@@ -1160,8 +1142,8 @@
       "note": "グラフ・データ・一覧・表にまとめる"
     },
     {
-      "ts": "2026-12-05T07:11:57.182Z",
-      "text": "玄関で顔の表が見えると、すぐに笑顔になる。",
+      "ts": "2026-12-05T20:16:09.288Z",
+      "text": "表に出る顔で玄関を開くと、すぐに笑顔が広がる。",
       "surface": "表",
       "candidates": [
         "おもて",
@@ -1179,27 +1161,27 @@
       "note": "裏と表／表に出る／玄関・顔の表"
     },
     {
-      "ts": "2026-12-05T07:11:54.636Z",
-      "text": "裏と表を見比べると、表はもっと明るい。",
+      "ts": "2026-12-05T20:16:06.784Z",
+      "text": "裏と表の関係を理解することが大切だ。",
       "surface": "表",
       "candidates": [
         "おもて",
         "ひょう"
       ],
       "gold": "おもて",
-      "verify_guess": "おもて",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "おもて",
-      "arb_raw": "",
+      "verify_guess": "ひょう",
+      "arbitrate_guess": "ひょう",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "ひょう",
+      "arb_raw": "ひょう",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
-      "note": "裏と表／表に出る／玄関・顔の表"
+      "note": ""
     },
     {
-      "ts": "2026-12-05T07:11:49.596Z",
-      "text": "大事にすることは、日々の小さな選択に大事な意味を持つ。",
+      "ts": "2026-12-05T20:15:59.258Z",
+      "text": "毎朝大事にする習慣を守ることで、生活が安定する。",
       "surface": "大事",
       "candidates": [
         "おおごと",
@@ -1217,8 +1199,8 @@
       "note": "大事な人／大事にする／大切"
     },
     {
-      "ts": "2026-12-05T07:11:47.051Z",
-      "text": "大事な人を守ることが、私の人生の大事だ。",
+      "ts": "2026-12-05T20:15:56.714Z",
+      "text": "大事な人に会うと、心が温かくなる。",
       "surface": "大事",
       "candidates": [
         "おおごと",
@@ -1236,8 +1218,27 @@
       "note": "大事な人／大事にする／大切"
     },
     {
-      "ts": "2026-12-05T07:11:42.214Z",
-      "text": "騒ぎ・事件に発展する直前、彼は大事を察した。",
+      "ts": "2026-12-05T20:15:51.716Z",
+      "text": "騒ぎ・事件に発展する直前に、大事になることを警告した。",
+      "surface": "大事",
+      "candidates": [
+        "おおごと",
+        "だいじ"
+      ],
+      "gold": "おおごと",
+      "verify_guess": "だいじ",
+      "arbitrate_guess": "おおごと",
+      "source": "arbitrate_agree",
+      "verify_raw": "だいじ",
+      "arb_raw": "おおごと",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": "大事になる／騒ぎ・事件に発展する直前"
+    },
+    {
+      "ts": "2026-12-05T20:15:46.775Z",
+      "text": "大事になる前に、皆で注意を呼びかける。",
       "surface": "大事",
       "candidates": [
         "おおごと",
@@ -1255,65 +1256,27 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:11:37.101Z",
-      "text": "大事になる前に、彼は静かに周囲を観察した。",
-      "surface": "大事",
+      "ts": "2026-12-05T20:15:39.203Z",
+      "text": "町中のカフェで、朝のコーヒーを楽しんだ。",
+      "surface": "町中",
       "candidates": [
-        "おおごと",
-        "だいじ"
+        "まちじゅう",
+        "まちなか"
       ],
-      "gold": "おおごと",
-      "verify_guess": "だいじ",
-      "arbitrate_guess": "だいじ",
+      "gold": "まちなか",
+      "verify_guess": "まちじゅう",
+      "arbitrate_guess": "まちじゅう",
       "source": "judges_disagree_with_gold",
-      "verify_raw": "だいじ",
-      "arb_raw": "だいじ",
+      "verify_raw": "まちじゅう",
+      "arb_raw": "まちじゅう",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:11:29.750Z",
-      "text": "市街地の中心にある町中のカフェはいつも賑やかだ。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちなか",
-      "verify_guess": "まちなか",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "まちなか",
-      "arb_raw": "",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": "町中のカフェ／市街地の中心（まちなか）"
-    },
-    {
-      "ts": "2026-12-05T07:11:27.168Z",
-      "text": "町中のカフェで友人と久しぶりに再会した。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちなか",
-      "verify_guess": "まちなか",
-      "arbitrate_guess": null,
-      "source": "verify_agree",
-      "verify_raw": "まちなか",
-      "arb_raw": "",
-      "generator": "openai/gpt-oss-20b",
-      "verifier": "openai/gpt-oss-120b",
-      "arbitrator": "openai/gpt-oss-120b",
-      "note": "町中のカフェ／市街地の中心（まちなか）"
-    },
-    {
-      "ts": "2026-12-05T07:11:22.089Z",
-      "text": "町中に知れ渡るニュースは、町人の間で瞬く間に共有された。",
+      "ts": "2026-12-05T20:15:31.728Z",
+      "text": "町中に知れ渡る話は、誰もがまちじゅうで耳にする。",
       "surface": "町中",
       "candidates": [
         "まちじゅう",
@@ -1331,8 +1294,8 @@
       "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
     },
     {
-      "ts": "2026-12-05T07:11:19.550Z",
-      "text": "噂が町中に広まると、誰もが耳を澄まし始めた。",
+      "ts": "2026-12-05T20:15:29.314Z",
+      "text": "町中に広まる噂は、すぐに町中の誰もが知ることになる。",
       "surface": "町中",
       "candidates": [
         "まちじゅう",
@@ -1350,8 +1313,8 @@
       "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
     },
     {
-      "ts": "2026-12-05T07:11:14.581Z",
-      "text": "失業の知らせを受けて、将来が辛いと不安になった。",
+      "ts": "2026-12-05T20:15:24.294Z",
+      "text": "新しい職場での孤独は辛い境遇だ。",
       "surface": "辛い",
       "candidates": [
         "からい",
@@ -1369,8 +1332,8 @@
       "note": "経験・出来事・境遇（味ではない）"
     },
     {
-      "ts": "2026-12-05T07:11:12.099Z",
-      "text": "別れを経験した瞬間、心が辛いと感じた。",
+      "ts": "2026-12-05T20:15:21.695Z",
+      "text": "昨日の失恋は辛い経験だった。",
       "surface": "辛い",
       "candidates": [
         "からい",
@@ -1388,8 +1351,8 @@
       "note": "経験・出来事・境遇（味ではない）"
     },
     {
-      "ts": "2026-12-05T07:11:07.066Z",
-      "text": "市場で野菜売り場を歩きながら、朝の空気を吸い込んだ。",
+      "ts": "2026-12-05T20:15:16.648Z",
+      "text": "鮮魚・野菜売り場の市場で、地元の人が集まる。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -1407,8 +1370,8 @@
       "note": "朝の市場で魚を買う、鮮魚・野菜売り場"
     },
     {
-      "ts": "2026-12-05T07:11:04.544Z",
-      "text": "朝の市場で魚を買うとき、鮮魚が並ぶ売り場に立ち止まった。",
+      "ts": "2026-12-05T20:15:14.319Z",
+      "text": "朝の市場で魚を買うと、朝食が早く準備できる。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -1426,8 +1389,8 @@
       "note": "朝の市場で魚を買う、鮮魚・野菜売り場"
     },
     {
-      "ts": "2026-12-05T07:10:59.491Z",
-      "text": "市場の野菜コーナーでは、色とりどりのキャベツが売られている。",
+      "ts": "2026-12-05T20:15:09.263Z",
+      "text": "市場の魚棚に並ぶ野菜と魚を選び、朝食を作った。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -1445,8 +1408,8 @@
       "note": "朝市・魚・野菜など物理的な市場"
     },
     {
-      "ts": "2026-12-05T07:10:57.015Z",
-      "text": "朝市で新鮮な魚が並ぶ市場は、朝の風景を彩る。",
+      "ts": "2026-12-05T20:15:06.770Z",
+      "text": "朝市で新鮮な魚と野菜が並ぶ市場を散歩した。",
       "surface": "市場",
       "candidates": [
         "いちば",
@@ -1454,18 +1417,94 @@
       ],
       "gold": "いちば",
       "verify_guess": "しじょう",
-      "arbitrate_guess": "しじょう",
-      "source": "judges_disagree_with_gold",
+      "arbitrate_guess": "いちば",
+      "source": "arbitrate_agree",
       "verify_raw": "しじょう",
-      "arb_raw": "しじょう",
+      "arb_raw": "いちば",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": "朝市・魚・野菜など物理的な市場"
+    },
+    {
+      "ts": "2026-12-05T20:14:59.177Z",
+      "text": "忙しい時間の合間に、せわしない風が、落ち着かない日常のざわめきを運んでくる。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "せわしい",
+      "verify_guess": "いそがしい",
+      "arbitrate_guess": "いそがしい",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "いそがしい",
+      "arb_raw": "いそがしい",
       "generator": "openai/gpt-oss-20b",
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:10:44.504Z",
-      "text": "星空の下、永遠の眠りを夢見て、彼は静かに眠りについた。",
+      "ts": "2026-12-05T20:14:54.202Z",
+      "text": "せわしない街角で、落ち着かない日常のざわめきが、忙しい人々の耳に届く。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "せわしい",
+      "verify_guess": "いそがしい",
+      "arbitrate_guess": "いそがしい",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "いそがしい",
+      "arb_raw": "いそがしい",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": ""
+    },
+    {
+      "ts": "2026-12-05T20:14:46.617Z",
+      "text": "暇もない詩的な街角で、忙しい心が震える。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "せわしい",
+      "verify_guess": "いそがしい",
+      "arbitrate_guess": "いそがしい",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "いそがしい",
+      "arb_raw": "いそがしい",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": ""
+    },
+    {
+      "ts": "2026-12-05T20:14:41.689Z",
+      "text": "歌詞のように、落ち着かない様子で忙しい世界を歩く。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "せわしい",
+      "verify_guess": "いそがしい",
+      "arbitrate_guess": "いそがしい",
+      "source": "judges_disagree_with_gold",
+      "verify_raw": "いそがしい",
+      "arb_raw": "いそがしい",
+      "generator": "openai/gpt-oss-20b",
+      "verifier": "openai/gpt-oss-120b",
+      "arbitrator": "openai/gpt-oss-120b",
+      "note": ""
+    },
+    {
+      "ts": "2026-12-05T20:14:34.144Z",
+      "text": "ただ永遠に、彼女の笑顔は私の記憶の中で輝き続ける。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -1483,8 +1522,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:10:39.621Z",
-      "text": "永遠の愛に包まれ、彼女はただ永遠に微笑んだ。",
+      "ts": "2026-12-05T20:14:29.280Z",
+      "text": "永遠の愛を誓うと、星の光が揺れる夜に、私の心は静かに揺れ動く。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -1502,8 +1541,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:10:32.067Z",
-      "text": "彼女の歌詞は永遠の愛を語っている。",
+      "ts": "2026-12-05T20:14:21.787Z",
+      "text": "永遠の誓いを胸に、永遠の愛を歌い続けるとわ。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -1521,8 +1560,8 @@
       "note": ""
     },
     {
-      "ts": "2026-12-05T07:10:27.151Z",
-      "text": "永遠だけが私の心に刻まれた誓いだ。",
+      "ts": "2026-12-05T20:14:16.724Z",
+      "text": "永遠の歌詞が心に響き、永遠の愛を誓うとわ。",
       "surface": "永遠",
       "candidates": [
         "えいえん",
@@ -1538,6 +1577,922 @@
       "verifier": "openai/gpt-oss-120b",
       "arbitrator": "openai/gpt-oss-120b",
       "note": ""
+    },
+    {
+      "ts": "",
+      "text": "予定が重なり、家事と仕事をこなして忙しい。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "いそがしい",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "仕事・予定・日常の忙しさ"
+    },
+    {
+      "ts": "",
+      "text": "仕事の合間に、電話を受けて忙しいと感じた。",
+      "surface": "忙しい",
+      "candidates": [
+        "いそがしい",
+        "せわしい"
+      ],
+      "gold": "いそがしい",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "仕事・予定・日常の忙しさ"
+    },
+    {
+      "ts": "",
+      "text": "永遠のテーマを掲げた彼女の講演は、聴衆を魅了した。",
+      "surface": "永遠",
+      "candidates": [
+        "えいえん",
+        "とわ"
+      ],
+      "gold": "えいえん",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
+    },
+    {
+      "ts": "",
+      "text": "彼は永遠に終わらない時間の中で、静かに考えていた。",
+      "surface": "永遠",
+      "candidates": [
+        "えいえん",
+        "とわ"
+      ],
+      "gold": "えいえん",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
+    },
+    {
+      "ts": "",
+      "text": "金融市場の動向は国内外の経済指標と密接に連動している。",
+      "surface": "市場",
+      "candidates": [
+        "いちば",
+        "しじょう"
+      ],
+      "gold": "しじょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "株式・規模・経済・金融の文脈"
+    },
+    {
+      "ts": "",
+      "text": "株式市場の規模は年々拡大し、経済成長を支えている。",
+      "surface": "市場",
+      "candidates": [
+        "いちば",
+        "しじょう"
+      ],
+      "gold": "しじょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "株式・規模・経済・金融の文脈"
+    },
+    {
+      "ts": "",
+      "text": "角が生えるたび、角の風が吹く。",
+      "surface": "角",
+      "candidates": [
+        "かく",
+        "かど",
+        "すみ",
+        "つの"
+      ],
+      "gold": "つの",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "牛の角／角が生える（つの）"
+    },
+    {
+      "ts": "",
+      "text": "牛の角が生えると、角の音が響く。",
+      "surface": "角",
+      "candidates": [
+        "かく",
+        "かど",
+        "すみ",
+        "つの"
+      ],
+      "gold": "つの",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "牛の角／角が生える（つの）"
+    },
+    {
+      "ts": "",
+      "text": "角を曲がると、そこに広がる花畑が春の香りを運んでくる。",
+      "surface": "角",
+      "candidates": [
+        "かく",
+        "かど",
+        "すみ",
+        "つの"
+      ],
+      "gold": "かど",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "街角／角を曲がる（かど）"
+    },
+    {
+      "ts": "",
+      "text": "新しい仲間に入ると、すぐに歓迎される。",
+      "surface": "入る",
+      "candidates": [
+        "いる",
+        "はいる"
+      ],
+      "gold": "いる",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "気に入る／手に入る／仲間に入る（いる）"
+    },
+    {
+      "ts": "",
+      "text": "彼の提案はすぐに気に入る人が多かった。",
+      "surface": "入る",
+      "candidates": [
+        "いる",
+        "はいる"
+      ],
+      "gold": "いる",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "気に入る／手に入る／仲間に入る（いる）"
+    },
+    {
+      "ts": "",
+      "text": "荷物を背負っで運ぶと肩に負担がかかる。",
+      "surface": "背負っ",
+      "candidates": [
+        "せおっ",
+        "しょっ"
+      ],
+      "gold": "せおっ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
+    },
+    {
+      "ts": "",
+      "text": "リュックの背負っで子どもを背中に載せる。",
+      "surface": "背負っ",
+      "candidates": [
+        "せおっ",
+        "しょっ"
+      ],
+      "gold": "せおっ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
+    },
+    {
+      "ts": "",
+      "text": "明日、友だちと一緒に行く",
+      "surface": "行く",
+      "candidates": [
+        "いく",
+        "ゆく"
+      ],
+      "gold": "いく",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "学校へ行く／明日行く（日常のいく）"
+    },
+    {
+      "ts": "",
+      "text": "私は学校へ行く",
+      "surface": "行く",
+      "candidates": [
+        "いく",
+        "ゆく"
+      ],
+      "gold": "いく",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "学校へ行く／明日行く（日常のいく）"
+    },
+    {
+      "ts": "",
+      "text": "ドアが開くと、光が室内にあく。",
+      "surface": "開く",
+      "candidates": [
+        "あく",
+        "ひらく"
+      ],
+      "gold": "あく",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:arbitrate_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "ドアが開く／蓋が開く（あく・自動）"
+    },
+    {
+      "ts": "",
+      "text": "今日は本を開くと、物語の世界が広がった。",
+      "surface": "開く",
+      "candidates": [
+        "あく",
+        "ひらく"
+      ],
+      "gold": "ひらく",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "本を開く／店を開く／会議を開く（ひらく）"
+    },
+    {
+      "ts": "",
+      "text": "彼は詩の朗読を終えたあと、静かにテキストの一行だけ書くと宣言した。",
+      "surface": "一行",
+      "candidates": [
+        "いちぎょう",
+        "いっこう"
+      ],
+      "gold": "いちぎょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "一行だけ書く／テキストの一行（いちぎょう）"
+    },
+    {
+      "ts": "",
+      "text": "私は課題の提出で、テキストの一行だけ書くことにした。",
+      "surface": "一行",
+      "candidates": [
+        "いちぎょう",
+        "いっこう"
+      ],
+      "gold": "いちぎょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "一行だけ書く／テキストの一行（いちぎょう）"
+    },
+    {
+      "ts": "",
+      "text": "観光客の一行が到着した瞬間、ホテルのフロントで拍手が起きた。",
+      "surface": "一行",
+      "candidates": [
+        "いちぎょう",
+        "いっこう"
+      ],
+      "gold": "いっこう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "観光客の一行／一行が到着した（いっこう）"
+    },
+    {
+      "ts": "",
+      "text": "彼は人気者で、毎回ファンが列を作る。",
+      "surface": "人気",
+      "candidates": [
+        "じんき",
+        "にんき",
+        "ひとけ",
+        "ひとげ"
+      ],
+      "gold": "にんき",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "人気が高い／人気者（にんき）"
+    },
+    {
+      "ts": "",
+      "text": "人気が高い彼の歌は、会場を熱狂させた。",
+      "surface": "人気",
+      "candidates": [
+        "じんき",
+        "にんき",
+        "ひとけ",
+        "ひとげ"
+      ],
+      "gold": "にんき",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "人気が高い／人気者（にんき）"
+    },
+    {
+      "ts": "",
+      "text": "相撲の上手がうわてを揺らしながら土俵を歩く姿は圧巻だ。",
+      "surface": "上手",
+      "candidates": [
+        "うわて",
+        "かみて",
+        "じょうしゅ",
+        "じょうず"
+      ],
+      "gold": "うわて",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "交渉で上手に回る／相撲の上手（うわて）"
+    },
+    {
+      "ts": "",
+      "text": "歌が上手だ彼は、コンサートで観客を魅了した。",
+      "surface": "上手",
+      "candidates": [
+        "うわて",
+        "かみて",
+        "じょうしゅ",
+        "じょうず"
+      ],
+      "gold": "じょうず",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "絵が上手／歌が上手だ（技能）"
+    },
+    {
+      "ts": "",
+      "text": "絵が上手な彼女は、毎日新しいスケッチを描いている。",
+      "surface": "上手",
+      "candidates": [
+        "うわて",
+        "かみて",
+        "じょうしゅ",
+        "じょうず"
+      ],
+      "gold": "じょうず",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "絵が上手／歌が上手だ（技能）"
+    },
+    {
+      "ts": "",
+      "text": "今日は明日と比べて天気が良いので散歩に出かけます。",
+      "surface": "今日",
+      "candidates": [
+        "きょう",
+        "こんじつ",
+        "こんち",
+        "こんにち"
+      ],
+      "gold": "きょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "今日は／明日・昨日と対になる日常のきょう"
+    },
+    {
+      "ts": "",
+      "text": "今日、昨日と同じくカフェでランチを楽しみました。",
+      "surface": "今日",
+      "candidates": [
+        "きょう",
+        "こんじつ",
+        "こんち",
+        "こんにち"
+      ],
+      "gold": "きょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "今日は／明日・昨日と対になる日常のきょう"
+    },
+    {
+      "ts": "",
+      "text": "彼の論文は博士としての研究の深さを示している。",
+      "surface": "博士",
+      "candidates": [
+        "はかせ",
+        "はくし"
+      ],
+      "gold": "はくし",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "博士号／学位／論文"
+    },
+    {
+      "ts": "",
+      "text": "私は博士号を取得したとき、学位の意味を深く理解した。",
+      "surface": "博士",
+      "candidates": [
+        "はかせ",
+        "はくし"
+      ],
+      "gold": "はくし",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "博士号／学位／論文"
+    },
+    {
+      "ts": "",
+      "text": "彼は物知り博士として知られ、いつも質問に答える。",
+      "surface": "博士",
+      "candidates": [
+        "はかせ",
+        "はくし"
+      ],
+      "gold": "はかせ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "物知り博士／呼び方としての博士"
+    },
+    {
+      "ts": "",
+      "text": "どういう風に説明すれば、子どもが興味を持つか分からない。",
+      "surface": "風",
+      "candidates": [
+        "かぜ",
+        "ふう",
+        "ふり"
+      ],
+      "gold": "ふう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "こんな風に／どういう風に書く（様子・やり方）"
+    },
+    {
+      "ts": "",
+      "text": "こんな風に手紙を書けば、相手もすぐに返事をくれる。",
+      "surface": "風",
+      "candidates": [
+        "かぜ",
+        "ふう",
+        "ふり"
+      ],
+      "gold": "ふう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "こんな風に／どういう風に書く（様子・やり方）"
+    },
+    {
+      "ts": "",
+      "text": "風で髪が乱れる瞬間、彼女は笑顔で風に身を任せた。",
+      "surface": "風",
+      "candidates": [
+        "かぜ",
+        "ふう",
+        "ふり"
+      ],
+      "gold": "かぜ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "風が吹く／強風／風で髪が乱れる"
+    },
+    {
+      "ts": "",
+      "text": "表で一覧を整理し、結果をまとめた。",
+      "surface": "表",
+      "candidates": [
+        "おもて",
+        "ひょう"
+      ],
+      "gold": "ひょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "グラフ・データ・一覧・表にまとめる"
+    },
+    {
+      "ts": "",
+      "text": "表にデータをまとめて、グラフを作った。",
+      "surface": "表",
+      "candidates": [
+        "おもて",
+        "ひょう"
+      ],
+      "gold": "ひょう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "グラフ・データ・一覧・表にまとめる"
+    },
+    {
+      "ts": "",
+      "text": "玄関で顔の表が見えると、すぐに笑顔になる。",
+      "surface": "表",
+      "candidates": [
+        "おもて",
+        "ひょう"
+      ],
+      "gold": "おもて",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "裏と表／表に出る／玄関・顔の表"
+    },
+    {
+      "ts": "",
+      "text": "裏と表を見比べると、表はもっと明るい。",
+      "surface": "表",
+      "candidates": [
+        "おもて",
+        "ひょう"
+      ],
+      "gold": "おもて",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "裏と表／表に出る／玄関・顔の表"
+    },
+    {
+      "ts": "",
+      "text": "大事にすることは、日々の小さな選択に大事な意味を持つ。",
+      "surface": "大事",
+      "candidates": [
+        "おおごと",
+        "だいじ"
+      ],
+      "gold": "だいじ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "大事な人／大事にする／大切"
+    },
+    {
+      "ts": "",
+      "text": "大事な人を守ることが、私の人生の大事だ。",
+      "surface": "大事",
+      "candidates": [
+        "おおごと",
+        "だいじ"
+      ],
+      "gold": "だいじ",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "大事な人／大事にする／大切"
+    },
+    {
+      "ts": "",
+      "text": "市街地の中心にある町中のカフェはいつも賑やかだ。",
+      "surface": "町中",
+      "candidates": [
+        "まちじゅう",
+        "まちなか"
+      ],
+      "gold": "まちなか",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "町中のカフェ／市街地の中心（まちなか）"
+    },
+    {
+      "ts": "",
+      "text": "町中に知れ渡るニュースは、町人の間で瞬く間に共有された。",
+      "surface": "町中",
+      "candidates": [
+        "まちじゅう",
+        "まちなか"
+      ],
+      "gold": "まちじゅう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
+    },
+    {
+      "ts": "",
+      "text": "噂が町中に広まると、誰もが耳を澄まし始めた。",
+      "surface": "町中",
+      "candidates": [
+        "まちじゅう",
+        "まちなか"
+      ],
+      "gold": "まちじゅう",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
+    },
+    {
+      "ts": "",
+      "text": "失業の知らせを受けて、将来が辛いと不安になった。",
+      "surface": "辛い",
+      "candidates": [
+        "からい",
+        "つらい"
+      ],
+      "gold": "つらい",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "経験・出来事・境遇（味ではない）"
+    },
+    {
+      "ts": "",
+      "text": "別れを経験した瞬間、心が辛いと感じた。",
+      "surface": "辛い",
+      "candidates": [
+        "からい",
+        "つらい"
+      ],
+      "gold": "つらい",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "経験・出来事・境遇（味ではない）"
+    },
+    {
+      "ts": "",
+      "text": "市場で野菜売り場を歩きながら、朝の空気を吸い込んだ。",
+      "surface": "市場",
+      "candidates": [
+        "いちば",
+        "しじょう"
+      ],
+      "gold": "いちば",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "朝の市場で魚を買う、鮮魚・野菜売り場"
+    },
+    {
+      "ts": "",
+      "text": "朝の市場で魚を買うとき、鮮魚が並ぶ売り場に立ち止まった。",
+      "surface": "市場",
+      "candidates": [
+        "いちば",
+        "しじょう"
+      ],
+      "gold": "いちば",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "朝の市場で魚を買う、鮮魚・野菜売り場"
+    },
+    {
+      "ts": "",
+      "text": "市場の野菜コーナーでは、色とりどりのキャベツが売られている。",
+      "surface": "市場",
+      "candidates": [
+        "いちば",
+        "しじょう"
+      ],
+      "gold": "いちば",
+      "verify_guess": null,
+      "arbitrate_guess": null,
+      "source": "llm-synth:groq:verify_agree",
+      "verify_raw": "",
+      "arb_raw": "",
+      "generator": "",
+      "verifier": "",
+      "arbitrator": "",
+      "note": "朝市・魚・野菜など物理的な市場"
     },
     {
       "ts": "",
@@ -14620,956 +15575,6 @@
       "verifier": "",
       "arbitrator": "",
       "note": "裏と表／表に出る／玄関・顔の表"
-    },
-    {
-      "ts": "",
-      "text": "毎朝、大事にすることは、健康と笑顔を守ることだ。",
-      "surface": "大事",
-      "candidates": [
-        "おおごと",
-        "だいじ"
-      ],
-      "gold": "だいじ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "大事な人／大事にする／大切"
-    },
-    {
-      "ts": "",
-      "text": "大事な人と過ごす時間は、心の宝物だ。",
-      "surface": "大事",
-      "candidates": [
-        "おおごと",
-        "だいじ"
-      ],
-      "gold": "だいじ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "大事な人／大事にする／大切"
-    },
-    {
-      "ts": "",
-      "text": "市街地の中心にある町中の市場は、毎朝新鮮な野菜が並ぶ。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちなか",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "町中のカフェ／市街地の中心（まちなか）"
-    },
-    {
-      "ts": "",
-      "text": "町中のカフェで、古い絵本を読みながらコーヒーを飲む。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちなか",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:arbitrate_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "町中のカフェ／市街地の中心（まちなか）"
-    },
-    {
-      "ts": "",
-      "text": "町中に知れ渡る情報は、すぐに拡散する。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちじゅう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
-    },
-    {
-      "ts": "",
-      "text": "長時間の通勤が続く境遇が辛い。",
-      "surface": "辛い",
-      "candidates": [
-        "からい",
-        "つらい"
-      ],
-      "gold": "つらい",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "経験・出来事・境遇（味ではない）"
-    },
-    {
-      "ts": "",
-      "text": "仕事のプロジェクトで失敗した経験が辛い。",
-      "surface": "辛い",
-      "candidates": [
-        "からい",
-        "つらい"
-      ],
-      "gold": "つらい",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "経験・出来事・境遇（味ではない）"
-    },
-    {
-      "ts": "",
-      "text": "市場の鮮魚・野菜売り場で朝食に使う魚を買った。",
-      "surface": "市場",
-      "candidates": [
-        "いちば",
-        "しじょう"
-      ],
-      "gold": "いちば",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "朝の市場で魚を買う、鮮魚・野菜売り場"
-    },
-    {
-      "ts": "",
-      "text": "市場で朝市の魚と野菜を並べ、訪れた人々が笑顔になる。",
-      "surface": "市場",
-      "candidates": [
-        "いちば",
-        "しじょう"
-      ],
-      "gold": "いちば",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "朝市・魚・野菜など物理的な市場"
-    },
-    {
-      "ts": "",
-      "text": "朝市で新鮮な魚を買い、野菜を選んだ市場の風景はいつも賑やかだ。",
-      "surface": "市場",
-      "candidates": [
-        "いちば",
-        "しじょう"
-      ],
-      "gold": "いちば",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "朝市・魚・野菜など物理的な市場"
-    },
-    {
-      "ts": "",
-      "text": "仕事が山積みで、私は忙しいと感じる。",
-      "surface": "忙しい",
-      "candidates": [
-        "いそがしい",
-        "せわしい"
-      ],
-      "gold": "いそがしい",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "仕事・予定・日常の忙しさ"
-    },
-    {
-      "ts": "",
-      "text": "彼は永遠に終わらないと信じて、星を数え続けた。",
-      "surface": "永遠",
-      "candidates": [
-        "えいえん",
-        "とわ"
-      ],
-      "gold": "えいえん",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
-    },
-    {
-      "ts": "",
-      "text": "子どもたちは永遠のテーマに夢中で、時間を忘れた。",
-      "surface": "永遠",
-      "candidates": [
-        "えいえん",
-        "とわ"
-      ],
-      "gold": "えいえん",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
-    },
-    {
-      "ts": "",
-      "text": "株式市場の規模拡大は経済成長に直結する。",
-      "surface": "市場",
-      "candidates": [
-        "いちば",
-        "しじょう"
-      ],
-      "gold": "しじょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "株式・規模・経済・金融の文脈"
-    },
-    {
-      "ts": "",
-      "text": "角が生えるとき、牛の角の音が風を切る。",
-      "surface": "角",
-      "candidates": [
-        "かく",
-        "かど",
-        "すみ",
-        "つの"
-      ],
-      "gold": "つの",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "牛の角／角が生える（つの）"
-    },
-    {
-      "ts": "",
-      "text": "牛の角が山の頂に光ると、角が生えるように輝く。",
-      "surface": "角",
-      "candidates": [
-        "かく",
-        "かど",
-        "すみ",
-        "つの"
-      ],
-      "gold": "つの",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "牛の角／角が生える（つの）"
-    },
-    {
-      "ts": "",
-      "text": "新しいソフトウェアを手に入るまで、私は毎日試していた。",
-      "surface": "入る",
-      "candidates": [
-        "いる",
-        "はいる"
-      ],
-      "gold": "いる",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "気に入る／手に入る／仲間に入る（いる）"
-    },
-    {
-      "ts": "",
-      "text": "彼の提案はすぐにチームに入ることが決まり、みんなが気に入るようになった。",
-      "surface": "入る",
-      "candidates": [
-        "いる",
-        "はいる"
-      ],
-      "gold": "いる",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "気に入る／手に入る／仲間に入る（いる）"
-    },
-    {
-      "ts": "",
-      "text": "背負っ、子供を背中に載せる。",
-      "surface": "背負っ",
-      "candidates": [
-        "せおっ",
-        "しょっ"
-      ],
-      "gold": "せおっ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
-    },
-    {
-      "ts": "",
-      "text": "背負っ、リュックを置く。",
-      "surface": "背負っ",
-      "candidates": [
-        "せおっ",
-        "しょっ"
-      ],
-      "gold": "せおっ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "リュック・荷物・子供を背中に載せる物理の背負って（せおう）"
-    },
-    {
-      "ts": "",
-      "text": "友達と映画を見に行くのは明日です。",
-      "surface": "行く",
-      "candidates": [
-        "いく",
-        "ゆく"
-      ],
-      "gold": "いく",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "学校へ行く／明日行く（日常のいく）"
-    },
-    {
-      "ts": "",
-      "text": "明日、私は学校へ行く予定です。",
-      "surface": "行く",
-      "candidates": [
-        "いく",
-        "ゆく"
-      ],
-      "gold": "いく",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "学校へ行く／明日行く（日常のいく）"
-    },
-    {
-      "ts": "",
-      "text": "時が行く春の風に、私は静かに佇んでいる。",
-      "surface": "行く",
-      "candidates": [
-        "いく",
-        "ゆく"
-      ],
-      "gold": "ゆく",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "時が行く／行く末／文語・歌詞寄りのゆく"
-    },
-    {
-      "ts": "",
-      "text": "ドアが開くと、風が室内に入ってくる。",
-      "surface": "開く",
-      "candidates": [
-        "あく",
-        "ひらく"
-      ],
-      "gold": "あく",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "ドアが開く／蓋が開く（あく・自動）"
-    },
-    {
-      "ts": "",
-      "text": "彼は授業のテキストの一行を読むだけで満足した。",
-      "surface": "一行",
-      "candidates": [
-        "いちぎょう",
-        "いっこう"
-      ],
-      "gold": "いちぎょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "一行だけ書く／テキストの一行（いちぎょう）"
-    },
-    {
-      "ts": "",
-      "text": "今日はテキストの一行だけ書くことにした。",
-      "surface": "一行",
-      "candidates": [
-        "いちぎょう",
-        "いっこう"
-      ],
-      "gold": "いちぎょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "一行だけ書く／テキストの一行（いちぎょう）"
-    },
-    {
-      "ts": "",
-      "text": "観光客の一行が山形の温泉街を散策した。",
-      "surface": "一行",
-      "candidates": [
-        "いちぎょう",
-        "いっこう"
-      ],
-      "gold": "いっこう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "観光客の一行／一行が到着した（いっこう）"
-    },
-    {
-      "ts": "",
-      "text": "観光客の一行が京都の清水寺に到着した。",
-      "surface": "一行",
-      "candidates": [
-        "いちぎょう",
-        "いっこう"
-      ],
-      "gold": "いっこう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "観光客の一行／一行が到着した（いっこう）"
-    },
-    {
-      "ts": "",
-      "text": "そのアイドルは人気者でファンが多い。",
-      "surface": "人気",
-      "candidates": [
-        "じんき",
-        "にんき",
-        "ひとけ",
-        "ひとげ"
-      ],
-      "gold": "にんき",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "人気が高い／人気者（にんき）"
-    },
-    {
-      "ts": "",
-      "text": "そのプロジェクトは丸一日かかると見込まれているが、早めに終わらせたい。",
-      "surface": "一日",
-      "candidates": [
-        "いちにち",
-        "ついたち"
-      ],
-      "gold": "いちにち",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "一日中／丸一日かかる（いちにち）"
-    },
-    {
-      "ts": "",
-      "text": "毎月一日、彼は静かな朝食を楽しむ。",
-      "surface": "一日",
-      "candidates": [
-        "いちにち",
-        "ついたち"
-      ],
-      "gold": "ついたち",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "毎月一日／月の初日（ついたち）"
-    },
-    {
-      "ts": "",
-      "text": "相撲の上手は、土俵を横断する速さが魅力だ。",
-      "surface": "上手",
-      "candidates": [
-        "うわて",
-        "かみて",
-        "じょうしゅ",
-        "じょうず"
-      ],
-      "gold": "うわて",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "交渉で上手に回る／相撲の上手（うわて）"
-    },
-    {
-      "ts": "",
-      "text": "歌が上手な友人は、合唱団で主役を務めることが多い。",
-      "surface": "上手",
-      "candidates": [
-        "うわて",
-        "かみて",
-        "じょうしゅ",
-        "じょうず"
-      ],
-      "gold": "じょうず",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "絵が上手／歌が上手だ（技能）"
-    },
-    {
-      "ts": "",
-      "text": "絵が上手な彼女は、毎週アートクラスで作品を披露する。",
-      "surface": "上手",
-      "candidates": [
-        "うわて",
-        "かみて",
-        "じょうしゅ",
-        "じょうず"
-      ],
-      "gold": "じょうず",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "絵が上手／歌が上手だ（技能）"
-    },
-    {
-      "ts": "",
-      "text": "昨日と比べて、今日はとても涼しい。",
-      "surface": "今日",
-      "candidates": [
-        "きょう",
-        "こんじつ",
-        "こんち",
-        "こんにち"
-      ],
-      "gold": "きょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "今日は／明日・昨日と対になる日常のきょう"
-    },
-    {
-      "ts": "",
-      "text": "今日は雨が降るとき、傘を忘れた。",
-      "surface": "今日",
-      "candidates": [
-        "きょう",
-        "こんじつ",
-        "こんち",
-        "こんにち"
-      ],
-      "gold": "きょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "今日は／明日・昨日と対になる日常のきょう"
-    },
-    {
-      "ts": "",
-      "text": "彼は新しい学位を得て、博士としての研究を始める準備をしているはくし。",
-      "surface": "博士",
-      "candidates": [
-        "はかせ",
-        "はくし"
-      ],
-      "gold": "はくし",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "博士号／学位／論文"
-    },
-    {
-      "ts": "",
-      "text": "博士号を取得した彼は、論文を書き終えてはくしのように満足した。",
-      "surface": "博士",
-      "candidates": [
-        "はかせ",
-        "はくし"
-      ],
-      "gold": "はくし",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "博士号／学位／論文"
-    },
-    {
-      "ts": "",
-      "text": "こんな風に書くと、意味がわかりやすくなる。",
-      "surface": "風",
-      "candidates": [
-        "かぜ",
-        "ふう",
-        "ふり"
-      ],
-      "gold": "ふう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "こんな風に／どういう風に書く（様子・やり方）"
-    },
-    {
-      "ts": "",
-      "text": "強風で風が髪を乱し、街を散らす音が響いた。",
-      "surface": "風",
-      "candidates": [
-        "かぜ",
-        "ふう",
-        "ふり"
-      ],
-      "gold": "かぜ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "風が吹く／強風／風で髪が乱れる"
-    },
-    {
-      "ts": "",
-      "text": "風が吹くと、窓辺の紙がひらひらと揺れる。",
-      "surface": "風",
-      "candidates": [
-        "かぜ",
-        "ふう",
-        "ふり"
-      ],
-      "gold": "かぜ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "風が吹く／強風／風で髪が乱れる"
-    },
-    {
-      "ts": "",
-      "text": "表にまとめた一覧をグラフで確認した。",
-      "surface": "表",
-      "candidates": [
-        "おもて",
-        "ひょう"
-      ],
-      "gold": "ひょう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "グラフ・データ・一覧・表にまとめる"
-    },
-    {
-      "ts": "",
-      "text": "玄関の表を掃除したら、顔の表もきれいに見える。",
-      "surface": "表",
-      "candidates": [
-        "おもて",
-        "ひょう"
-      ],
-      "gold": "おもて",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "裏と表／表に出る／玄関・顔の表"
-    },
-    {
-      "ts": "",
-      "text": "裏と表を比べると、表が一番明るい。",
-      "surface": "表",
-      "candidates": [
-        "おもて",
-        "ひょう"
-      ],
-      "gold": "おもて",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "裏と表／表に出る／玄関・顔の表"
-    },
-    {
-      "ts": "",
-      "text": "大事にすることで、未来が明るくなる。",
-      "surface": "大事",
-      "candidates": [
-        "おおごと",
-        "だいじ"
-      ],
-      "gold": "だいじ",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "大事な人／大事にする／大切"
-    },
-    {
-      "ts": "",
-      "text": "町中のカフェで朝食を楽しんだ後、散歩に出かけた。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちなか",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "町中のカフェ／市街地の中心（まちなか）"
-    },
-    {
-      "ts": "",
-      "text": "昨日の事故の噂が町中に広まると、みんなが不安になる。",
-      "surface": "町中",
-      "candidates": [
-        "まちじゅう",
-        "まちなか"
-      ],
-      "gold": "まちじゅう",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "噂が町中に広まる／町中に知れ渡る（まちじゅう）"
-    },
-    {
-      "ts": "",
-      "text": "離婚は辛い境遇だと感じた。",
-      "surface": "辛い",
-      "candidates": [
-        "からい",
-        "つらい"
-      ],
-      "gold": "つらい",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "経験・出来事・境遇（味ではない）"
-    },
-    {
-      "ts": "",
-      "text": "彼の失敗は辛い経験だった。",
-      "surface": "辛い",
-      "candidates": [
-        "からい",
-        "つらい"
-      ],
-      "gold": "つらい",
-      "verify_guess": null,
-      "arbitrate_guess": null,
-      "source": "llm-synth:groq:verify_agree",
-      "verify_raw": "",
-      "arb_raw": "",
-      "generator": "",
-      "verifier": "",
-      "arbitrator": "",
-      "note": "経験・出来事・境遇（味ではない）"
     }
   ]
 }
