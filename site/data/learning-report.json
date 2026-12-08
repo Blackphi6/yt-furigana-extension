@@ -1,15 +1,15 @@
 {
-  "ts": "2026-12-07T13:58:21.052Z",
-  "mode": "retrain",
-  "note": "素材増なし / 本体ルール変化なし（日次は主に素材集め）",
+  "ts": "2026-12-08T01:49:57.397Z",
+  "mode": "synth",
+  "note": "素材 +46 / 本体ルール変化なし（日次は主に素材集め）",
   "gateOk": true,
   "floorsOk": true,
   "regress": false,
   "corpus": {
-    "total": 12689,
-    "delta": 0,
-    "acceptedThisRun": 0,
-    "rejectedThisRun": 0
+    "total": 12735,
+    "delta": 46,
+    "acceptedThisRun": 59,
+    "rejectedThisRun": 27
   },
   "benches": {
     "seed-bench": {
@@ -64,5 +64,76 @@
     "contextRuleCount": 75,
     "changed": false
   },
-  "newSamples": []
+  "newSamples": [
+    {
+      "text": "牛の角を見て、子牛がすぐに角が生えると知った。",
+      "surface": "角",
+      "gold": "つの",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "牛の角／角が生える（つの）"
+    },
+    {
+      "text": "牛の角を手に取って、角が生えるまでに何年かかるか想像した。",
+      "surface": "角",
+      "gold": "つの",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "牛の角／角が生える（つの）"
+    },
+    {
+      "text": "株式市場の規模は経済成長の指標として重要だ。",
+      "surface": "市場",
+      "gold": "しじょう",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "株式・規模・経済・金融の文脈"
+    },
+    {
+      "text": "金融市場の変動は投資家にとって大きなリスクをもたらす。",
+      "surface": "市場",
+      "gold": "しじょう",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "株式・規模・経済・金融の文脈"
+    },
+    {
+      "text": "ラーメンの辛い味に驚いた。",
+      "surface": "辛い",
+      "gold": "からい",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "ラーメン・カレー・味・唐辛子"
+    },
+    {
+      "text": "カレーの辛い香りが好きだ。",
+      "surface": "辛い",
+      "gold": "からい",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "ラーメン・カレー・味・唐辛子"
+    },
+    {
+      "text": "彼は永遠のテーマを抱えて、昼夜問わず研究を続ける。",
+      "surface": "永遠",
+      "gold": "えいえん",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
+    },
+    {
+      "text": "その話は永遠に終わらないと語られ、聴衆は息を呑んだ。",
+      "surface": "永遠",
+      "gold": "えいえん",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
+    },
+    {
+      "text": "仕事が山積みで、毎朝の準備も忙しい。",
+      "surface": "忙しい",
+      "gold": "いそがしい",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "仕事・予定・日常の忙しさ"
+    },
+    {
+      "text": "予定表を確認すると、午後からの会議が忙しい。",
+      "surface": "忙しい",
+      "gold": "いそがしい",
+      "source": "llm-synth:groq:verify_agree",
+      "note": "仕事・予定・日常の忙しさ"
+    }
+  ]
 }
