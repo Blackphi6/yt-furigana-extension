@@ -1,15 +1,15 @@
 {
-  "ts": "2026-12-11T09:10:24.344Z",
+  "ts": "2026-12-12T05:45:48.396Z",
   "mode": "synth",
-  "note": "素材 +45 / 本体ルール変化なし（日次は主に素材集め）",
+  "note": "素材 +38 / 本体ルール変化なし（日次は主に素材集め）",
   "gateOk": true,
   "floorsOk": true,
   "regress": false,
   "corpus": {
-    "total": 12950,
-    "delta": 45,
-    "acceptedThisRun": 55,
-    "rejectedThisRun": 31
+    "total": 12988,
+    "delta": 38,
+    "acceptedThisRun": 57,
+    "rejectedThisRun": 29
   },
   "benches": {
     "seed-bench": {
@@ -66,70 +66,70 @@
   },
   "newSamples": [
     {
-      "text": "牛の角が鋭く伸びている。",
+      "text": "牛の角は角が生えるときにだけつのと呼ばれる。",
       "surface": "角",
       "gold": "つの",
       "source": "llm-synth:groq:verify_agree",
       "note": "牛の角／角が生える（つの）"
     },
     {
-      "text": "角が生えると、角の先が光る。",
+      "text": "角が生えると牛の角のつのがはっきり見える。",
       "surface": "角",
       "gold": "つの",
       "source": "llm-synth:groq:verify_agree",
       "note": "牛の角／角が生える（つの）"
     },
     {
-      "text": "株式市場の規模は経済成長の指標となる。",
+      "text": "株式市場の流動性が高まると、投資家はリスクを取る意欲が増す。",
       "surface": "市場",
       "gold": "しじょう",
       "source": "llm-synth:groq:verify_agree",
       "note": "株式・規模・経済・金融の文脈"
     },
     {
-      "text": "金融市場は世界経済に大きな影響を与える。",
+      "text": "金融市場の規模拡大は、経済成長の加速に直結する。",
       "surface": "市場",
       "gold": "しじょう",
       "source": "llm-synth:groq:verify_agree",
       "note": "株式・規模・経済・金融の文脈"
     },
     {
-      "text": "辛い",
+      "text": "ラーメンを食べたら、辛いと感じた。",
       "surface": "辛い",
       "gold": "からい",
       "source": "llm-synth:groq:verify_agree",
       "note": "ラーメン・カレー・味・唐辛子"
     },
     {
-      "text": "辛い",
+      "text": "カレーに唐辛子を入れると、辛い味が増す。",
       "surface": "辛い",
       "gold": "からい",
       "source": "llm-synth:groq:verify_agree",
       "note": "ラーメン・カレー・味・唐辛子"
     },
     {
-      "text": "永遠のテーマに沿って、星空を眺めると心が落ち着く。",
+      "text": "永遠のテーマは永遠に終わらない",
       "surface": "永遠",
       "gold": "えいえん",
       "source": "llm-synth:groq:verify_agree",
       "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
     },
     {
-      "text": "夕暮れ時、海の波が永遠に終わらないように続く。",
+      "text": "永遠に終わらない日常は永遠の論理だ",
       "surface": "永遠",
       "gold": "えいえん",
       "source": "llm-synth:groq:verify_agree",
       "note": "日常・論理・客観（永遠のテーマ、永遠に終わらない など）"
     },
     {
-      "text": "今日の仕事が山積みで、私は忙しい。",
+      "text": "仕事が山積みで、今日は忙しい。",
       "surface": "忙しい",
       "gold": "いそがしい",
       "source": "llm-synth:groq:verify_agree",
       "note": "仕事・予定・日常の忙しさ"
     },
     {
-      "text": "予定が詰まっているので、日常が忙しい。",
+      "text": "予定が詰まっているので、忙しいと感じる。",
       "surface": "忙しい",
       "gold": "いそがしい",
       "source": "llm-synth:groq:verify_agree",
