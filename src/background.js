@@ -1,4 +1,10 @@
-import { buildFuriganaPrompt, buildFuriganaChatMessages } from "./llm-prompt.js";
+import {
+  buildFuriganaPrompt,
+  buildFuriganaChatMessages,
+  buildYomiScriptPrompt,
+  buildYomiScriptChatMessages
+} from "./llm-prompt.js";
+import { segmentsFromYomiScript } from "./yomiscript.js";
 import {
   geminiNanoAvailability,
   promptGeminiNano
@@ -214,14 +220,13 @@ export async function warmReadingApi(settings) {
 }
 
 export async function callOllama(text, settings, resolvedModel) {
-  const prompt = buildFuriganaPrompt(text);
   const baseUrl = normalizeOllamaUrl(settings.ollamaUrl);
   const model = resolvedModel ?? (await resolveOllamaModel(settings)).model;
   const timeoutMs = getOllamaTimeoutMs(model);
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
-  try {
+  const generate = async (prompt, formatJson) => {
     const response = await fetch(`${baseUrl}/api/generate`, {
       method: "POST",
       signal: controller.signal,
@@ -230,7 +235,7 @@ export async function callOllama(text, settings, resolvedModel) {
         model,
         prompt,
         stream: false,
-        format: "json",
+        ...(formatJson ? { format: "json" } : {}),
         keep_alive: "30m",
         options: { temperature: 0 }
       })
@@ -251,7 +256,19 @@ export async function callOllama(text, settings, resolvedModel) {
     if (!raw) {
       throw new Error("Ollama returned an empty response");
     }
+    return raw;
+  };
 
+  try {
+    // 本線: YomiScript 形式。LLM が読みを IPA で決め、こちらは写すだけ。
+    const yomiRaw = await generate(buildYomiScriptPrompt(text), false);
+    const yomiSegments = segmentsFromYomiScript(text, yomiRaw);
+    if (yomiSegments) {
+      return segmentsToHtml(yomiSegments);
+    }
+
+    // 予備: 従来の JSON 形式（YomiScript で書けなかった場合）
+    const raw = await generate(buildFuriganaPrompt(text), true);
     const segments = parseLlmSegments(raw);
     const repaired = repairSegmentsToOriginal(text, segments);
     if (!repaired) {
@@ -275,6 +292,18 @@ export async function callOllama(text, settings, resolvedModel) {
 }
 
 export async function callGeminiNano(text) {
+  // 本線: YomiScript 形式。LLM が読みを IPA で決め、こちらは写すだけ。
+  const [yomiSystem, yomiUser] = buildYomiScriptChatMessages(text);
+  const yomiRaw = await promptGeminiNano({
+    system: yomiSystem.content,
+    user: yomiUser.content
+  });
+  const yomiSegments = segmentsFromYomiScript(text, yomiRaw);
+  if (yomiSegments) {
+    return segmentsToHtml(yomiSegments);
+  }
+
+  // 予備: 従来の JSON 形式（YomiScript で書けなかった場合）
   const [systemMessage, userMessage] = buildFuriganaChatMessages(text);
   const raw = await promptGeminiNano({
     system: systemMessage.content,
