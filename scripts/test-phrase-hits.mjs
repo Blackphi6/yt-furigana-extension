@@ -9,6 +9,8 @@ import {
   mergeSpansWithLocalPhrases
 } from "furigana-ruby-engine/lib/phrase-hits.js";
 import { installNeologdPhrasesForTests } from "furigana-ruby-engine/lib/neologd-phrases.js";
+import { installJaFuriganaPhrasesForTests } from "furigana-ruby-engine/lib/ja-furigana-phrases.js";
+import { rebuildCombinedPhraseTrie } from "furigana-ruby-engine/lib/personal-name-phrases.js";
 import { readingApiSpansToHtml } from "furigana-ruby-engine/lib/reading-api.js";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -63,5 +65,38 @@ const userCrossing = mergeSpansWithLocalPhrases(
   { 鬼滅の刃: "きめつのやいば" }
 );
 assert.ok(userCrossing.some((s) => s.surface === "鬼滅の刃" && s.source === "manual"));
+
+// 熟語辞書（ja-furigana）が読み込まれていれば、API の読みを辞書が上書きできる。
+// 実例: 公開 API は 春風→しゅんぷう を返すが、辞書の固定読み はるかぜ が勝つ。
+// SW の API 経路でも同じ辞書を読むようになったための回帰テスト（2026-12-15）。
+const jaFuriganaPhrases = JSON.parse(
+  gunzipSync(
+    readFileSync(path.join(repo, "data", "generated", "ja-furigana-phrases.json.gz"))
+  ).toString("utf8")
+);
+installJaFuriganaPhrasesForTests(jaFuriganaPhrases);
+rebuildCombinedPhraseTrie();
+
+const haruText = "その頃にはきっと春風が吹くだろう";
+const haruDict = buildCombinedUserDict(haruText, {});
+assert.equal(haruDict["春風"], "はるかぜ");
+
+const haruMerged = mergeSpansWithLocalPhrases(
+  haruText,
+  [{ start: 8, end: 10, surface: "春風", reading: "しゅんぷう", source: "api" }],
+  {}
+);
+assert.ok(
+  haruMerged.some((s) => s.surface === "春風" && s.reading === "はるかぜ"),
+  "API の しゅんぷう を辞書の はるかぜ で上書きする"
+);
+
+const haruHtml = readingApiSpansToHtml(
+  haruText,
+  [{ surface: "春風", span: [8, 10], reading: "しゅんぷう" }],
+  {}
+);
+assert.match(haruHtml, /data-surface="春風"/);
+assert.match(haruHtml, /data-reading="はるかぜ"/);
 
 console.log("phrase-hits / dict+API combo tests passed.");

@@ -12,7 +12,9 @@ export const READING_API_DISK_CACHE_TTL_MS = 14 * 24 * 60 * 60 * 1000;
  * @param {string} text
  */
 export function readingApiDiskEntryKey(endpoint, text) {
-  return `${String(endpoint || "").replace(/\/+$/, "")}\0${String(text || "")}`;
+  // g2: SW が熟語辞書（ja-furigana 等）を user_dict に載せるようになった世代。
+  // 辞書なしで作られた旧世代のキャッシュ（例: 春風=しゅんぷう）を引かないため世代をキーに含める。
+  return `g2\0${String(endpoint || "").replace(/\/+$/, "")}\0${String(text || "")}`;
 }
 
 /**

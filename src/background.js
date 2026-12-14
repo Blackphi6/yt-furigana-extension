@@ -38,6 +38,15 @@ import {
   loadNeologdPhrases,
   getNeologdPhraseCount
 } from "furigana-ruby-engine/lib/neologd-phrases.js";
+import {
+  loadJaFuriganaPhrases,
+  getJaFuriganaPhraseCount
+} from "furigana-ruby-engine/lib/ja-furigana-phrases.js";
+import {
+  loadJoyoJukujiPhrases,
+  getJoyoJukujiPhraseCount
+} from "furigana-ruby-engine/lib/joyo-jukuji-phrases.js";
+import { rebuildCombinedPhraseTrie } from "furigana-ruby-engine/lib/personal-name-phrases.js";
 import { buildCombinedUserDict } from "furigana-ruby-engine/lib/phrase-hits.js";
 import {
   verifyLicense,
@@ -89,6 +98,7 @@ async function loadUserDict() {
 }
 
 let neologdReadyPromise = null;
+let corePhrasesReadyPromise = null;
 
 async function ensureDictionarySideReady() {
   if (!neologdReadyPromise) {
@@ -107,6 +117,30 @@ async function ensureDictionarySideReady() {
       });
   }
   await neologdReadyPromise;
+
+  if (!corePhrasesReadyPromise) {
+    corePhrasesReadyPromise = Promise.all([
+      loadJaFuriganaPhrases(),
+      loadJoyoJukujiPhrases()
+    ])
+      .then(() => {
+        // API 経路の user_dict と句の上書き合成は結合 Trie で引く。
+        // 熟語（ja-furigana）と常用熟字訓は core ティア（小型）なので SW でも読む。
+        // これが無いと 春風 のような熟語が辞書に当たらず、API の生の読みが残る。
+        rebuildCombinedPhraseTrie();
+        console.log(
+          `[YT Furigana] SW core phrases ready (ja-furigana ${getJaFuriganaPhraseCount()}, joyo ${getJoyoJukujiPhraseCount()})`
+        );
+      })
+      .catch((error) => {
+        corePhrasesReadyPromise = null;
+        console.warn(
+          "[YT Furigana] SW core phrases skipped:",
+          error?.message || error
+        );
+      });
+  }
+  await corePhrasesReadyPromise;
 
   const store = await loadUserReadingStore();
   applyUserReadingLearning(
