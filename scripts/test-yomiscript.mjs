@@ -79,6 +79,34 @@ assert.equal(
   null
 );
 
+// 字幕側の空白（単語間の空き）は YomiScript の区切りと重なるため出力に
+// 現れない。空白だけの差なら、原文の空白を残して組み直して採用する
+// （2026-12-15、空白入り字幕行が常に予備経路へ落ちていた実例を受けて）
+assert.deepEqual(
+  segmentsFromYomiScript(
+    "一日から 三日まで休みです。",
+    "ja /tsɯitatɕi<t:一日> kaɾa<t:から> mikka<t:三日> made<t:まで> jasɯmi<t:休み> desɯ<t:です。> ↘/"
+  ),
+  [
+    { t: "一日", r: "ついたち" },
+    { t: "から" },
+    { t: " " },
+    { t: "三日", r: "みっか" },
+    { t: "まで" },
+    { t: "休み", r: "やすみ" },
+    { t: "です。" }
+  ]
+);
+
+// 空白以外の差があれば、空白があっても null のまま
+assert.equal(
+  segmentsFromYomiScript(
+    "一日 です。",
+    "ja /tsɯitatɕi<t:一日> desɯ<t:です> ↘/"
+  ),
+  null
+);
+
 // 日本語以外の区間は読みを付けず原文だけ通す
 assert.deepEqual(
   segmentsFromYomiScript(

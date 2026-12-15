@@ -47,6 +47,21 @@ assert.ok(
 assert.equal(validateSegments("なんと", [{ t: "何と", r: "なんと" }]), false);
 assert.equal(repairSegmentsToOriginal("なんと", [{ t: "何と", r: "なんと" }]), null);
 
+// 空白だけの差は、原文の空白を残す形に組み直して返す
+assert.deepEqual(
+  repairSegmentsToOriginal("春風が 吹く", [
+    { t: "春風", r: "はるかぜ" },
+    { t: "が" },
+    { t: "吹く", r: "ふく" }
+  ]),
+  [
+    { t: "春風", r: "はるかぜ" },
+    { t: "が" },
+    { t: " " },
+    { t: "吹く", r: "ふく" }
+  ]
+);
+
 const parsed = parseLlmSegments(
   '```json\n{"segments":[{"t":"一","r":"ひと"},{"t":"人","r":"り"}]}\n```'
 );

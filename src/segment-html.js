@@ -68,6 +68,51 @@ export function validateSegments(original, segments, options = {}) {
 }
 
 /**
+ * Rebuild segments so their joined text equals the original exactly,
+ * tolerating whitespace-only differences: whitespace present in the
+ * original (e.g. caption word spacing) becomes its own plain segments.
+ * Returns null when anything other than whitespace differs.
+ */
+export function alignSegmentsToOriginal(original, segments) {
+  if (!Array.isArray(segments) || segments.length === 0) return null;
+  if (collapseWhitespace(segmentsToPlainText(segments)) !== collapseWhitespace(original)) {
+    return null;
+  }
+  const text = String(original ?? "");
+  const out = [];
+  let oi = 0;
+  const flushWhitespace = () => {
+    let ws = "";
+    while (oi < text.length && /\s/.test(text[oi])) {
+      ws += text[oi];
+      oi++;
+    }
+    if (ws) out.push({ t: ws });
+  };
+  for (const segment of segments) {
+    let taken = "";
+    let si = 0;
+    while (si < segment.t.length) {
+      if (oi >= text.length) return null;
+      const oc = text[oi];
+      if (/\s/.test(oc) && oc !== segment.t[si]) {
+        flushWhitespace();
+        continue;
+      }
+      if (oc !== segment.t[si]) return null;
+      taken += oc;
+      oi++;
+      si++;
+    }
+    if (taken) out.push(segment.r ? { t: taken, r: segment.r } : { t: taken });
+  }
+  flushWhitespace();
+  if (oi !== text.length) return null;
+  // 空白だけのセグメント等、構造が崩れたら採用しない
+  return segmentsStructureValid(out) ? out : null;
+}
+
+/**
  * Accept LLM segments when content matches (exact or whitespace-only drift).
  * Returns null when the surface text was rewritten.
  */
@@ -76,7 +121,8 @@ export function repairSegmentsToOriginal(original, segments) {
     return segments;
   }
   if (validateSegments(original, segments, { allowWhitespaceDrift: true })) {
-    return segments;
+    // 空白の位置は原文に合わせて組み直す（表示から空白が消えないように）
+    return alignSegmentsToOriginal(original, segments) ?? segments;
   }
   return null;
 }

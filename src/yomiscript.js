@@ -1,3 +1,5 @@
+import { alignSegmentsToOriginal } from "./segment-html.js";
+
 // YomiScript (v0.2 draft) の受け側（Katarite 側）。
 // 仕様: https://github.com/receptron/yomiscript/tree/main/spec/yomiscript
 //
@@ -218,8 +220,10 @@ export function segmentsFromYomiScript(originalText, raw) {
       segments.push(reading ? { t: span.t, r: reading } : { t: span.t });
     }
   }
-  if (segments.map((segment) => segment.t).join("") !== originalText) {
-    return null;
+  if (segments.map((segment) => segment.t).join("") === originalText) {
+    return segments;
   }
-  return segments;
+  // YomiScript の空白は句の区切りなので、字幕側の空白（単語間の空き）は
+  // モデルの出力に現れない。空白だけの差なら、原文の空白を残して組み直す。
+  return alignSegmentsToOriginal(originalText, segments);
 }
