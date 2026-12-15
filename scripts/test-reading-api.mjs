@@ -7,7 +7,8 @@ import {
   readingApiSpansToHtml,
   readingApiTokensToHtml,
   validateReadingApiTokens,
-  userDictToApiEntries
+  userDictToApiEntries,
+  postReadingApiWithRetry
 } from "furigana-ruby-engine/lib/reading-api.js";
 
 assert.equal(normalizeReadingApiUrl(""), "");
@@ -91,5 +92,68 @@ assert.equal(
   "https://readings.example.com/*"
 );
 assert.equal(readingApiOriginPattern(""), null);
+
+// 5xx のときだけ 1 回だけ再試行する（2026-12-15、単発 500 の実例を受けて）
+{
+  const fakeResponse = (status, payload) => ({
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => (typeof payload === "string" ? payload : ""),
+    json: async () => payload
+  });
+  const scriptedFetch = (responses) => {
+    let calls = 0;
+    return {
+      fetchImpl: async () => responses[Math.min(calls++, responses.length - 1)],
+      calls: () => calls
+    };
+  };
+  const opts = (fetchImpl) => ({
+    headers: {},
+    body: "{}",
+    timeoutMs: 5000,
+    retryDelayMs: 0,
+    fetchImpl
+  });
+
+  // 500 → 200: 再試行して成功する
+  const flaky = scriptedFetch([
+    fakeResponse(500, "Internal Server Error"),
+    fakeResponse(200, { tokens: [] })
+  ]);
+  const payload = await postReadingApiWithRetry("https://example.invalid/v1/readings", opts(flaky.fetchImpl));
+  assert.deepEqual(payload, { tokens: [] });
+  assert.equal(flaky.calls(), 2);
+
+  // 500 → 500: 2 回で打ち切り、status 付きで投げる
+  const down = scriptedFetch([
+    fakeResponse(500, "Internal Server Error"),
+    fakeResponse(500, "Internal Server Error")
+  ]);
+  await assert.rejects(
+    postReadingApiWithRetry("https://example.invalid/v1/readings", opts(down.fetchImpl)),
+    (error) => error.status === 500 && /Reading API error \(500\)/.test(error.message)
+  );
+  assert.equal(down.calls(), 2);
+
+  // 400: 再試行しない
+  const bad = scriptedFetch([fakeResponse(400, "Bad Request")]);
+  await assert.rejects(
+    postReadingApiWithRetry("https://example.invalid/v1/readings", opts(bad.fetchImpl)),
+    (error) => error.status === 400
+  );
+  assert.equal(bad.calls(), 1);
+
+  // 通信エラー: 再試行しない
+  let netCalls = 0;
+  await assert.rejects(
+    postReadingApiWithRetry("https://example.invalid/v1/readings", opts(async () => {
+      netCalls++;
+      throw new TypeError("fetch failed");
+    })),
+    TypeError
+  );
+  assert.equal(netCalls, 1);
+}
 
 console.log("Reading API tests passed.");

@@ -20,7 +20,8 @@ import {
   buildReadingApiRequest,
   buildReadingApiHeaders,
   normalizeReadingApiUrl,
-  parseReadingApiResponse
+  parseReadingApiResponse,
+  postReadingApiWithRetry
 } from "furigana-ruby-engine/lib/reading-api.js";
 import {
   USER_READING_DICT_KEY,
@@ -364,23 +365,13 @@ export async function callReadingApi(text, settings, userDict, userPhrases = {})
     );
   }
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), READING_API_TIMEOUT_MS);
-
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      signal: controller.signal,
+    // 5xx のときだけ 1 回だけ再試行する（無料枠サーバーの単発 500 対策）
+    const payload = await postReadingApiWithRetry(endpoint, {
       headers: buildReadingApiHeaders(settings),
-      body: JSON.stringify(buildReadingApiRequest(text, userDict))
+      body: JSON.stringify(buildReadingApiRequest(text, userDict)),
+      timeoutMs: READING_API_TIMEOUT_MS
     });
-
-    if (!response.ok) {
-      const body = await response.text();
-      throw new Error(`Reading API error (${response.status}): ${body.slice(0, 200)}`);
-    }
-
-    const payload = await response.json();
     return parseReadingApiResponse(payload, text, userPhrases);
   } catch (error) {
     if (error.name === "AbortError") {
@@ -389,8 +380,6 @@ export async function callReadingApi(text, settings, userDict, userPhrases = {})
       );
     }
     throw error;
-  } finally {
-    clearTimeout(timeoutId);
   }
 }
 

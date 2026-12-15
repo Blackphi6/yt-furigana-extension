@@ -228,6 +228,51 @@ export function readingApiSpansToHtml(originalText, tokens, userPhrases = {}) {
   return html;
 }
 
+/**
+ * 読み API へ POST して JSON を受け取る。無料枠サーバーの単発 5xx に備え、
+ * 5xx のときだけ少し待って 1 回だけ再試行する（4xx・タイムアウト・通信
+ * エラーは再試行しない）。HTTP エラーは .status 付きで投げる。
+ *
+ * @param {string} endpoint
+ * @param {{ headers?: Record<string, string>, body: string, timeoutMs: number,
+ *           fetchImpl?: typeof fetch, retryDelayMs?: number }} opts
+ * @returns {Promise<unknown>}
+ */
+export async function postReadingApiWithRetry(endpoint, opts) {
+  const fetchImpl = opts.fetchImpl || fetch;
+  const retryDelayMs = opts.retryDelayMs ?? 800;
+  let lastError = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
+    try {
+      const response = await fetchImpl(endpoint, {
+        method: "POST",
+        signal: controller.signal,
+        headers: opts.headers,
+        body: opts.body
+      });
+      if (!response.ok) {
+        const body = await response.text();
+        const error = new Error(
+          `Reading API error (${response.status}): ${body.slice(0, 200)}`
+        );
+        error.status = response.status;
+        throw error;
+      }
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      const retryable = Number(error?.status) >= 500 && attempt === 0;
+      if (!retryable) throw error;
+      await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError;
+}
+
 export function parseReadingApiResponse(payload, originalText, userPhrases = {}) {
   const tokens = payload?.tokens;
   if (!validateReadingApiTokens(originalText, tokens)) {
