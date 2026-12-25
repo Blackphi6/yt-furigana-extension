@@ -36,6 +36,9 @@ import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225b";
 const DEFAULT_API =
   (window.YT_FURIGANA_SITE && window.YT_FURIGANA_SITE.readingApiUrl) ||
   "http://127.0.0.1:8765";
+const FALLBACK_API =
+  (window.YT_FURIGANA_SITE && window.YT_FURIGANA_SITE.readingApiFallbackUrl) ||
+  "https://yt-furigana-readings.onrender.com";
 const LOCAL_FALLBACK = "http://127.0.0.1:8765";
 
 const $ = (sel) => document.querySelector(sel);
@@ -1256,6 +1259,11 @@ async function checkHealth() {
 
   const preferred = apiEl.value.replace(/\/$/, "");
   const candidates = [preferred];
+  // 本命が落ちていたら予備（Render）へ。予備は普段スリープしているので、
+  // 下の「最大3回まで確かめる」が起きるまで待つ
+  if (FALLBACK_API !== preferred && FALLBACK_API !== LOCAL_FALLBACK) {
+    candidates.push(FALLBACK_API);
+  }
   if (preferred !== LOCAL_FALLBACK) candidates.push(LOCAL_FALLBACK);
 
   for (const base of candidates) {
