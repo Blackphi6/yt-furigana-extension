@@ -61,9 +61,12 @@ export function needsEngineOnboarding(settings = {}) {
 }
 
 /** 公開デモ／共有パック用（Render）。readingApiUrl 未設定時のフォールバック。定義はエンジン側 */
-import { PUBLIC_READING_API_URL } from "furigana-ruby-engine/lib/reading-api.js";
+import {
+  PRIMARY_READING_API_URL,
+  PUBLIC_READING_API_URL
+} from "furigana-ruby-engine/lib/reading-api.js";
 
-export { PUBLIC_READING_API_URL };
+export { PRIMARY_READING_API_URL, PUBLIC_READING_API_URL };
 
 /** ふりがな用途で推奨するモデル（軽い・速い順） */
 export const PREFERRED_OLLAMA_MODELS = [
@@ -149,18 +152,30 @@ export function normalizeStoredEngine(engine) {
 }
 
 /**
+ * 読み API のベース URL（候補を順に返す）。ユーザーが URL を指定したら
+ * それだけ、公開 API なら本命（Pro 常時起動）→予備（Render）の順。
+ * @param {{ engine?: string, readingApiUrl?: string }} [settings]
+ * @returns {string[]}
+ */
+export function resolveReadingApiBaseUrls(settings = {}) {
+  const explicit = String(settings.readingApiUrl || "")
+    .trim()
+    .replace(/\/+$/, "");
+  if (explicit) return [explicit];
+  if (isReadingApiEngine(normalizeStoredEngine(settings.engine))) {
+    return [PRIMARY_READING_API_URL, PUBLIC_READING_API_URL]
+      .map((u) => String(u || "").replace(/\/+$/, ""))
+      .filter(Boolean);
+  }
+  return [];
+}
+
+/**
  * 読み API のベース URL。空なら公開 API（オプトイン時のみ使う）。
  * @param {{ engine?: string, readingApiUrl?: string }} [settings]
  */
 export function resolveReadingApiBaseUrl(settings = {}) {
-  const explicit = String(settings.readingApiUrl || "")
-    .trim()
-    .replace(/\/+$/, "");
-  if (explicit) return explicit;
-  if (isReadingApiEngine(normalizeStoredEngine(settings.engine))) {
-    return String(PUBLIC_READING_API_URL || "").replace(/\/+$/, "");
-  }
-  return "";
+  return resolveReadingApiBaseUrls(settings)[0] || "";
 }
 
 /** ネットワーク経由の変換（プリフェッチ・非同期適用向き） */

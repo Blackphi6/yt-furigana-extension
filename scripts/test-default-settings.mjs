@@ -10,7 +10,9 @@ import {
   needsEngineOnboarding,
   normalizeStoredEngine,
   pickPreferredOllamaModel,
+  PRIMARY_READING_API_URL,
   resolveReadingApiBaseUrl,
+  resolveReadingApiBaseUrls,
   shouldUseRemoteConversion
 } from "../src/default-settings.js";
 
@@ -100,9 +102,9 @@ if (
 
 if (
   resolveReadingApiBaseUrl({ engine: "reading-api", readingApiUrl: "" }) !==
-  PUBLIC_READING_API_URL.replace(/\/+$/, "")
+  PRIMARY_READING_API_URL.replace(/\/+$/, "")
 ) {
-  throw new Error("reading-api with empty URL must fall back to public API");
+  throw new Error("reading-api with empty URL must fall back to the primary public API");
 }
 if (
   resolveReadingApiBaseUrl({
@@ -149,6 +151,32 @@ if (needsEngineOnboarding({ engineOnboardingDone: true })) {
 
 if (ONBOARDING_ENGINE_ACCURACY !== "reading-api" || ONBOARDING_ENGINE_PRIVACY !== "kuromoji") {
   throw new Error("onboarding engines must map to reading-api / kuromoji");
+}
+
+// 読み API の候補順: 公開 API は本命（Pro 常時起動）→予備（Render）、
+// ユーザー指定 URL があればそれだけを使う
+{
+  const bases = resolveReadingApiBaseUrls({ engine: "reading-api" });
+  if (
+    bases.length !== 2 ||
+    bases[0] !== PRIMARY_READING_API_URL ||
+    bases[1] !== PUBLIC_READING_API_URL
+  ) {
+    throw new Error(`public reading API bases out of order: ${bases}`);
+  }
+  if (resolveReadingApiBaseUrl({ engine: "reading-api" }) !== PRIMARY_READING_API_URL) {
+    throw new Error("primary base should be the always-on Pro engine");
+  }
+  const custom = resolveReadingApiBaseUrls({
+    engine: "reading-api",
+    readingApiUrl: "https://example.com/"
+  });
+  if (custom.length !== 1 || custom[0] !== "https://example.com") {
+    throw new Error(`custom URL should be the only base: ${custom}`);
+  }
+  if (resolveReadingApiBaseUrls({ engine: "kuromoji" }).length !== 0) {
+    throw new Error("local engine should have no reading API bases");
+  }
 }
 
 console.log("Default settings tests passed.");

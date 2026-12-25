@@ -24,8 +24,15 @@ import { applyEnglishKatakanaReadings } from "./english-katakana-reading.js";
  * 一部の読み API は全文トークンではなく、読み付き箇所だけを span 付きで返す。
  */
 
-/** 公開の読み API（Render 無料枠）。拡張の既定値とパッケージの readingApi: true で使う */
+/** 公開の読み API（Render 無料枠）。提案（proposals）の送信先と、読みの予備として使う */
 export const PUBLIC_READING_API_URL = "https://yt-furigana-readings.onrender.com";
+
+/**
+ * 読み API の本命（自宅 Pro の常時起動エンジン、Cloudflare Tunnel 経由）。
+ * 時間枠の上限が無くスリープもしない。落ちている時だけ予備（Render）へ
+ * 切り替わり、予備は普段スリープしたまま枠を消費しない。
+ */
+export const PRIMARY_READING_API_URL = "https://furigana.maple-manga.com";
 
 export function normalizeReadingApiUrl(url) {
   const trimmed = String(url ?? "")

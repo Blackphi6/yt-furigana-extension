@@ -13,7 +13,8 @@ import {
   DEFAULT_SETTINGS,
   listInstalledModelNames,
   pickPreferredOllamaModel,
-  resolveReadingApiBaseUrl
+  resolveReadingApiBaseUrl,
+  resolveReadingApiBaseUrls
 } from "./default-settings.js";
 import { getOllamaTimeoutMs } from "./ollama-config.js";
 import {
@@ -358,29 +359,37 @@ export async function callGeminiNano(text) {
 }
 
 export async function callReadingApi(text, settings, userDict, userPhrases = {}) {
-  const endpoint = normalizeReadingApiUrl(resolveReadingApiBaseUrl(settings));
-  if (!endpoint) {
+  const endpoints = resolveReadingApiBaseUrls(settings)
+    .map((base) => normalizeReadingApiUrl(base))
+    .filter(Boolean);
+  if (!endpoints.length) {
     throw new Error(
       "読みAPIのURLが未設定です。ポップアップで「公開読み API」を選ぶか、エンドポイントを入力してください。"
     );
   }
 
-  try {
-    // 5xx のときだけ 1 回だけ再試行する（無料枠サーバーの単発 500 対策）
-    const payload = await postReadingApiWithRetry(endpoint, {
-      headers: buildReadingApiHeaders(settings),
-      body: JSON.stringify(buildReadingApiRequest(text, userDict)),
-      timeoutMs: READING_API_TIMEOUT_MS
-    });
-    return parseReadingApiResponse(payload, text, userPhrases);
-  } catch (error) {
-    if (error.name === "AbortError") {
-      throw new Error(
-        `Reading API timed out after ${Math.round(READING_API_TIMEOUT_MS / 1000)}s`
-      );
+  // 本命（Pro 常時起動）が落ちていたら予備（Render）へ切り替える。
+  // 予備は普段スリープしているが、5xx リトライと合わせて起きるまで粘る
+  let lastError;
+  for (const endpoint of endpoints) {
+    try {
+      // 5xx のときだけ 1 回だけ再試行する（無料枠サーバーの単発 500 対策）
+      const payload = await postReadingApiWithRetry(endpoint, {
+        headers: buildReadingApiHeaders(settings),
+        body: JSON.stringify(buildReadingApiRequest(text, userDict)),
+        timeoutMs: READING_API_TIMEOUT_MS
+      });
+      return parseReadingApiResponse(payload, text, userPhrases);
+    } catch (error) {
+      lastError = error;
     }
-    throw error;
   }
+  if (lastError?.name === "AbortError") {
+    throw new Error(
+      `Reading API timed out after ${Math.round(READING_API_TIMEOUT_MS / 1000)}s`
+    );
+  }
+  throw lastError;
 }
 
 export async function checkOllamaConnection(settings) {
