@@ -30,8 +30,8 @@ import {
   speakYomiScript,
   stopKokoro,
   isKokoroSpeaking,
-} from "./kokoro-tts.js?v=20261225b";
-import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225b";
+} from "./kokoro-tts.js?v=20261225c";
+import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225c";
 
 const DEFAULT_API =
   (window.YT_FURIGANA_SITE && window.YT_FURIGANA_SITE.readingApiUrl) ||
@@ -737,8 +737,6 @@ function upsertPin(surface, reading) {
   if (!replaced) next.push(`${surf}　${read}`);
   pinsEl.value = next.filter((l, i, arr) => !(l === "" && arr[i - 1] === "")).join("\n");
   savePinsToStorage();
-  const details = pinsEl.closest("details");
-  if (details) details.open = true;
   syncProposeButton();
 }
 
@@ -1165,10 +1163,6 @@ function renderResult(text, data) {
     .join("");
   resultBlock.hidden = false;
   renderQuiz(displayText, tokens);
-
-  // 直し方が分かるよう、固定リストを開いておく
-  const pinsDetails = pinsEl?.closest?.("details");
-  if (pinsDetails) pinsDetails.open = true;
 }
 
 function showError(msg) {
@@ -1523,6 +1517,7 @@ async function runAnalyze(options = {}) {
     statusEl.dataset.state = "ok";
     statusEl.textContent = `エンジン稼働中（${base}）`;
     ok = true;
+    scheduleAutoSpeak();
 
     if (share && pins.length) {
       try {
@@ -1757,14 +1752,12 @@ inputEl.addEventListener("keydown", (e) => {
   }
 });
 
-// 読み上げ（Kokoro、ブラウザ内生成）。読みは表示中のかな通しをそのまま使う
+// 読み上げ（Kokoro、ブラウザ内生成）。読みは表示中の結果から組み立てる。
+// ルビを付けたら自動で読み上げ、候補を変えた時も新しい読みで読み直す
 let speakBusy = false;
-speakBtn?.addEventListener("click", async () => {
-  if (speakBusy || isKokoroSpeaking()) {
-    stopKokoro();
-    if (speakStatus) speakStatus.textContent = "止めました";
-    return;
-  }
+let speakGen = 0;
+
+async function startSpeak() {
   const ys = lastResult
     ? tokensToYomiScript(lastResult.text, lastResult.tokens)
     : null;
@@ -1774,6 +1767,7 @@ speakBtn?.addEventListener("click", async () => {
     }
     return;
   }
+  const gen = ++speakGen;
   speakBusy = true;
   if (speakBtn) speakBtn.textContent = "止める";
   try {
@@ -1784,12 +1778,39 @@ speakBtn?.addEventListener("click", async () => {
     });
   } catch (err) {
     if (speakStatus) {
-      speakStatus.textContent = `読み上げに失敗: ${err?.message || err}`;
+      speakStatus.textContent =
+        err?.name === "NotAllowedError"
+          ? "自動再生がブラウザに止められました。「読み上げる」ボタンで聞けます"
+          : `読み上げに失敗: ${err?.message || err}`;
     }
   } finally {
+    if (gen === speakGen) {
+      speakBusy = false;
+      if (speakBtn) speakBtn.textContent = "読み上げる（Kokoro）";
+    }
+  }
+}
+
+// 連続した変更では、最後の状態だけを1回読み上げる
+let autoSpeakTimer = 0;
+function scheduleAutoSpeak() {
+  clearTimeout(autoSpeakTimer);
+  autoSpeakTimer = setTimeout(() => {
+    void startSpeak();
+  }, 500);
+}
+
+speakBtn?.addEventListener("click", () => {
+  if (speakBusy || isKokoroSpeaking()) {
+    stopKokoro();
+    speakGen++;
     speakBusy = false;
     if (speakBtn) speakBtn.textContent = "読み上げる（Kokoro）";
+    if (speakStatus) speakStatus.textContent = "止めました";
+    return;
   }
+  clearTimeout(autoSpeakTimer);
+  void startSpeak();
 });
 
 loadPinsFromStorage();
