@@ -31,7 +31,7 @@ import {
   stopKokoro,
   isKokoroSpeaking,
   preloadKokoro,
-} from "./kokoro-tts.js?v=20261225e";
+} from "./kokoro-tts.js?v=20261225g";
 import {
   speakWithChibi,
   stopChibi,

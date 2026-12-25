@@ -44,18 +44,49 @@ export function stopKokoro() {
 
 const MODEL_CACHE = "yt-furigana-models";
 
-/** HF のベース URL から、コミット固定した取得関数を作る（本家の方式） */
+// 初回に取るファイル一式（エンジンの init と声）。進捗の合計は、
+// ファイルが増えるたびに合計し直すと「39 MB の次に 56 MB」と増えて
+// 見えるので、リポジトリの一覧から最初に全部のサイズを引いて固定する
+const NEEDED_FILES = [
+  "models/enc_w16.onnx",
+  "models/f0n_w16.onnx",
+  "models/dec_w16.onnx",
+  "voices/jf_alpha.bin"
+];
+
+/** HF のベース URL から、コミット固定した取得関数と合計サイズを作る */
 async function createModelFetcher(base) {
-  const plain = (path) => fetch(base + path);
+  const plain = { fetchModel: (path) => fetch(base + path), totalBytes: null };
   try {
     const at = base.indexOf("/resolve/");
     if (!base.startsWith("https://huggingface.co/") || at < 0) return plain;
+    const repo = base.slice("https://huggingface.co/".length, at);
     const rest = base.slice(at + "/resolve/".length);
     const revision = rest.slice(0, rest.indexOf("/"));
-    const api = `https://huggingface.co/api/models/${base.slice("https://huggingface.co/".length, at)}/revision/${revision}`;
+    const api = `https://huggingface.co/api/models/${repo}/revision/${revision}`;
     const res = await fetch(api, { cache: "no-cache" });
     const sha = res.ok ? (await res.json()).sha : null;
     if (!/^[0-9a-f]{40}$/.test(sha || "")) return plain;
+    // 必要ファイルのサイズ一覧（進捗の合計を最初から正しく出すため）
+    let totalBytes = null;
+    try {
+      const tree = await fetch(
+        `https://huggingface.co/api/models/${repo}/tree/${sha}?recursive=true`,
+        { cache: "no-cache" }
+      );
+      if (tree.ok) {
+        const sizes = new Map(
+          (await tree.json())
+            .filter((f) => f.type === "file")
+            .map((f) => [f.path, f.size || 0])
+        );
+        if (NEEDED_FILES.every((p) => sizes.has(p))) {
+          totalBytes = NEEDED_FILES.reduce((a, p) => a + sizes.get(p), 0);
+        }
+      }
+    } catch {
+      // サイズが引けなくても取得自体は続ける（合計なし表示に落とす）
+    }
     const cache = await caches.open(MODEL_CACHE);
     const pinned = base.replace(/\/resolve\/[^/]+\//, `/resolve/${sha}/`);
     // 同じリポジトリの古いコミットの残骸は消す（他のリポジトリは残す）
@@ -66,7 +97,7 @@ async function createModelFetcher(base) {
         .filter((q) => q.url.startsWith(repository) && !q.url.startsWith(pinned))
         .map((q) => cache.delete(q))
     );
-    return async (path) => {
+    const fetchModel = async (path) => {
       const url = pinned + path;
       const hit = await cache.match(url).catch(() => undefined);
       if (hit) return hit;
@@ -74,6 +105,7 @@ async function createModelFetcher(base) {
       if (r.ok) cache.put(url, r.clone()).catch(() => {});
       return r;
     };
+    return { fetchModel, totalBytes };
   } catch {
     return plain;
   }
@@ -91,14 +123,14 @@ function loadEngine(onStatus) {
 
       // モデルの読み込み（進捗つき）。 .bin（声）は ArrayBuffer、
       // それ以外は Uint8Array で渡す（本家デモの load と同じ）
-      const fetchModel = await createModelFetcher(K.KOKORO_MODELS_URL);
-      const totals = {};
+      const { fetchModel, totalBytes } = await createModelFetcher(
+        K.KOKORO_MODELS_URL
+      );
       const gots = {};
       let lastShown = -1;
       const load = async (path) => {
         const res = await fetchModel(path);
         if (!res.ok) throw new Error(`${path}: ${res.status}`);
-        totals[path] = +res.headers.get("content-length") || 0;
         const reader = res.body.getReader();
         const parts = [];
         gots[path] = 0;
@@ -107,12 +139,13 @@ function loadEngine(onStatus) {
           if (done) break;
           parts.push(value);
           gots[path] += value.length;
-          const totalMb = Object.values(totals).reduce((a, b) => a + b, 0) / 1e6;
           const gotMb = Object.values(gots).reduce((a, b) => a + b, 0) / 1e6;
-          if (totalMb > 0 && Math.floor(gotMb) !== lastShown) {
+          if (Math.floor(gotMb) !== lastShown) {
             lastShown = Math.floor(gotMb);
             onStatus(
-              `音声モデルを読み込み中… ${gotMb.toFixed(0)} / ${totalMb.toFixed(0)} MB（初回だけです）`
+              totalBytes
+                ? `音声モデルを読み込み中… ${gotMb.toFixed(0)} / ${(totalBytes / 1e6).toFixed(0)} MB（初回だけです）`
+                : `音声モデルを読み込み中… ${gotMb.toFixed(0)} MB 取得済み（初回だけです）`
             );
           }
         }
