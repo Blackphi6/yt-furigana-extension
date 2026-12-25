@@ -31,7 +31,14 @@ import {
   stopKokoro,
   isKokoroSpeaking,
   preloadKokoro,
-} from "./kokoro-tts.js?v=20261225d";
+} from "./kokoro-tts.js?v=20261225e";
+import {
+  speakWithChibi,
+  stopChibi,
+  isChibiSpeaking,
+  preloadChibi,
+  readingsToWords,
+} from "./chibi-tts.js?v=20261225e";
 import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225c";
 
 const DEFAULT_API =
@@ -56,6 +63,14 @@ const speakStatus = $("#speak-status");
 const copyKanaBtn = $("#copy-kana-btn");
 const staleNote = $("#stale-note");
 const errorRetryBtn = $("#error-retry");
+const ttsEngineEl = $("#tts-engine");
+let ttsEngine = "chibi";
+try {
+  if (localStorage.getItem("ytf_tts_engine") === "kokoro") ttsEngine = "kokoro";
+} catch {
+  // localStorage が使えない環境では既定の chibi のまま
+}
+if (ttsEngineEl) ttsEngineEl.value = ttsEngine;
 const resultBody = $("#result-body");
 const pinsEl = $("#reading-pins");
 const quizEl = $("#demo-quiz");
@@ -1787,24 +1802,30 @@ let speakBusy = false;
 let speakGen = 0;
 
 async function startSpeak() {
-  const ys = lastResult
-    ? tokensToYomiScript(lastResult.text, lastResult.tokens)
-    : null;
-  if (!ys) {
+  if (!lastResult) {
     if (speakStatus) {
       speakStatus.textContent = "まず「ルビを付ける」で読みを決めてください";
     }
     return;
   }
+  const onStatus = (s) => {
+    if (speakStatus) speakStatus.textContent = s;
+  };
   const gen = ++speakGen;
   speakBusy = true;
   if (speakBtn) speakBtn.textContent = "止める";
   try {
-    await speakYomiScript(ys, {
-      onStatus: (s) => {
-        if (speakStatus) speakStatus.textContent = s;
-      }
-    });
+    if (ttsEngine === "chibi") {
+      // 読みは結果トークンの読みを words で固定して渡す（エンジン側の
+      // 推測より優先される）。アクセントは chibi-yomi が付ける
+      await speakWithChibi(lastResult.text, readingsToWords(lastResult.tokens), {
+        onStatus
+      });
+    } else {
+      const ys = tokensToYomiScript(lastResult.text, lastResult.tokens);
+      if (!ys) throw new Error("読み上げる文がありません");
+      await speakYomiScript(ys, { onStatus });
+    }
   } catch (err) {
     if (speakStatus) {
       speakStatus.textContent =
@@ -1815,7 +1836,7 @@ async function startSpeak() {
   } finally {
     if (gen === speakGen) {
       speakBusy = false;
-      if (speakBtn) speakBtn.textContent = "読み上げる（Kokoro）";
+      if (speakBtn) speakBtn.textContent = "読み上げる";
     }
   }
 }
@@ -1830,11 +1851,12 @@ function scheduleAutoSpeak() {
 }
 
 speakBtn?.addEventListener("click", () => {
-  if (speakBusy || isKokoroSpeaking()) {
+  if (speakBusy || isKokoroSpeaking() || isChibiSpeaking()) {
     stopKokoro();
+    stopChibi();
     speakGen++;
     speakBusy = false;
-    if (speakBtn) speakBtn.textContent = "読み上げる（Kokoro）";
+    if (speakBtn) speakBtn.textContent = "読み上げる";
     if (speakStatus) speakStatus.textContent = "止めました";
     return;
   }
@@ -1842,8 +1864,22 @@ speakBtn?.addEventListener("click", () => {
   void startSpeak();
 });
 
-// 入力を始めたら音声モデルを裏で読み込んでおく（初回の自動読み上げを速くする）
-inputEl.addEventListener("focus", () => preloadKokoro(), { once: true });
+// ページを開いた時点で、選ばれている音声エンジンを読み込み始める
+// （本家デモと同じく、使う頃には準備ができている状態にする）
+function preloadSelectedTts() {
+  if (ttsEngine === "chibi") preloadChibi();
+  else preloadKokoro();
+}
+preloadSelectedTts();
+ttsEngineEl?.addEventListener("change", () => {
+  ttsEngine = ttsEngineEl.value === "kokoro" ? "kokoro" : "chibi";
+  try {
+    localStorage.setItem("ytf_tts_engine", ttsEngine);
+  } catch {
+    // 保存できなくても切り替え自体は効く
+  }
+  preloadSelectedTts();
+});
 
 // 入力や固定リストが変わったら、表示中の結果が古いことを示す
 inputEl.addEventListener("input", syncStaleResult);

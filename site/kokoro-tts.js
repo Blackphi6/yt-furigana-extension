@@ -2,9 +2,12 @@
  * YomiScript + Kokoro-82M によるブラウザ内読み上げ。
  * yomiscript.pages.dev と同じ構成（@yomiscript/kokoro + onnxruntime-web）。
  * 読みはデモが決めた読みから組み立てた YomiScript をそのまま渡すので、
- * TTS 側が漢字の読みを推測し直すことはない。モデルは初回だけ
- * Hugging Face から読み込む（ブラウザにキャッシュされる）。
- * サーバーには何も送らない。
+ * TTS 側が漢字の読みを推測し直すことはない。サーバーには何も送らない。
+ *
+ * モデルの置き場は Hugging Face で、そこのリダイレクトは署名つきURLが
+ * 毎回変わり no-store が付くため、ブラウザの HTTP キャッシュが効かない。
+ * 本家デモ（demo/ys_web/web/model_cache.js）と同じく、コミットで固定した
+ * URL をキーに Cache Storage へ保存し、2回目以降はそこから読む。
  */
 const ORT_BASE = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
 const KOKORO_URL =
@@ -39,6 +42,43 @@ export function stopKokoro() {
   }
 }
 
+const MODEL_CACHE = "yt-furigana-models";
+
+/** HF のベース URL から、コミット固定した取得関数を作る（本家の方式） */
+async function createModelFetcher(base) {
+  const plain = (path) => fetch(base + path);
+  try {
+    const at = base.indexOf("/resolve/");
+    if (!base.startsWith("https://huggingface.co/") || at < 0) return plain;
+    const rest = base.slice(at + "/resolve/".length);
+    const revision = rest.slice(0, rest.indexOf("/"));
+    const api = `https://huggingface.co/api/models/${base.slice("https://huggingface.co/".length, at)}/revision/${revision}`;
+    const res = await fetch(api, { cache: "no-cache" });
+    const sha = res.ok ? (await res.json()).sha : null;
+    if (!/^[0-9a-f]{40}$/.test(sha || "")) return plain;
+    const cache = await caches.open(MODEL_CACHE);
+    const pinned = base.replace(/\/resolve\/[^/]+\//, `/resolve/${sha}/`);
+    // 同じリポジトリの古いコミットの残骸は消す（他のリポジトリは残す）
+    const repository = base.slice(0, at + "/resolve/".length);
+    const keys = await cache.keys();
+    await Promise.all(
+      keys
+        .filter((q) => q.url.startsWith(repository) && !q.url.startsWith(pinned))
+        .map((q) => cache.delete(q))
+    );
+    return async (path) => {
+      const url = pinned + path;
+      const hit = await cache.match(url).catch(() => undefined);
+      if (hit) return hit;
+      const r = await fetch(url);
+      if (r.ok) cache.put(url, r.clone()).catch(() => {});
+      return r;
+    };
+  } catch {
+    return plain;
+  }
+}
+
 function loadEngine(onStatus) {
   if (!enginePromise) {
     enginePromise = (async () => {
@@ -51,11 +91,12 @@ function loadEngine(onStatus) {
 
       // モデルの読み込み（進捗つき）。 .bin（声）は ArrayBuffer、
       // それ以外は Uint8Array で渡す（本家デモの load と同じ）
+      const fetchModel = await createModelFetcher(K.KOKORO_MODELS_URL);
       const totals = {};
       const gots = {};
       let lastShown = -1;
       const load = async (path) => {
-        const res = await fetch(K.KOKORO_MODELS_URL + path);
+        const res = await fetchModel(path);
         if (!res.ok) throw new Error(`${path}: ${res.status}`);
         totals[path] = +res.headers.get("content-length") || 0;
         const reader = res.body.getReader();
