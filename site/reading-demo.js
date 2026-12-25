@@ -1251,18 +1251,29 @@ async function checkHealth() {
   if (preferred !== LOCAL_FALLBACK) candidates.push(LOCAL_FALLBACK);
 
   for (const base of candidates) {
-    const timeoutMs = base === LOCAL_FALLBACK ? 3000 : 90000;
-    try {
-      if (base !== LOCAL_FALLBACK) {
-        statusEl.textContent = "エンジンを確認中…（無料枠は起動に時間がかかることがあります）";
+    const isLocal = base === LOCAL_FALLBACK;
+    const timeoutMs = isLocal ? 3000 : 90000;
+    // リモートは起動中だと入口が即座にエラーを返すことがあるので、
+    // 1 回の失敗で「未接続」と決めず、間を置いて最大 3 回まで確かめる
+    const rounds = isLocal ? 1 : 3;
+    for (let round = 0; round < rounds; round += 1) {
+      try {
+        if (!isLocal) {
+          statusEl.textContent =
+            round === 0
+              ? "エンジンを確認中…（無料枠は起動に時間がかかることがあります）"
+              : `スリープ解除中…（確認 ${round + 1}/${rounds}）`;
+        }
+        const data = await tryBase(base, timeoutMs);
+        apiEl.value = base;
+        statusEl.dataset.state = "ok";
+        statusEl.textContent = `エンジン稼働中（${base}）${data.readingsAuth ? " · APIキー要" : ""}`;
+        return true;
+      } catch {
+        if (round < rounds - 1) {
+          await new Promise((resolve) => setTimeout(resolve, 3000));
+        }
       }
-      const data = await tryBase(base, timeoutMs);
-      apiEl.value = base;
-      statusEl.dataset.state = "ok";
-      statusEl.textContent = `エンジン稼働中（${base}）${data.readingsAuth ? " · APIキー要" : ""}`;
-      return true;
-    } catch {
-      /* try next */
     }
   }
 
@@ -1322,11 +1333,22 @@ async function fetchWithColdStart(url, options = {}, { attempts = 3, label = "�
         const timer = setTimeout(() => controller.abort(), 90000);
         const res = await fetch(url, { ...options, signal: controller.signal });
         clearTimeout(timer);
+        // 起動中・再デプロイ中は Render の入口が 502/503/504 を返すことがある。
+        // アプリ側の応答ではないので、少し待って再試行する（最終試行はそのまま返す）
+        if ([502, 503, 504].includes(res.status) && i < attempts - 1) {
+          await res.text().catch(() => "");
+          lastErr = new Error(`入口が ${res.status}（起動中）`);
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+          continue;
+        }
         return res;
       } catch (err) {
         lastErr = err;
         if (err?.name === "AbortError") {
           lastErr = new Error("タイムアウト（無料枠の起動待ち）。もう一度試してください。");
+        }
+        if (i < attempts - 1) {
+          await new Promise((resolve) => setTimeout(resolve, 5000));
         }
       }
     }
