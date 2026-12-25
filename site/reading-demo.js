@@ -37,8 +37,7 @@ import {
   stopChibi,
   isChibiSpeaking,
   preloadChibi,
-  readingsToWords,
-} from "./chibi-tts.js?v=20261225e";
+} from "./chibi-tts.js?v=20261225f";
 import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225c";
 
 const DEFAULT_API =
@@ -1816,11 +1815,9 @@ async function startSpeak() {
   if (speakBtn) speakBtn.textContent = "止める";
   try {
     if (ttsEngine === "chibi") {
-      // 読みは結果トークンの読みを words で固定して渡す（エンジン側の
-      // 推測より優先される）。アクセントは chibi-yomi が付ける
-      await speakWithChibi(lastResult.text, readingsToWords(lastResult.tokens), {
-        onStatus
-      });
+      // YomiScript と同じ分離: 読みは結果トークンから layer 1 を組んで
+      // 渡し、chibi-tts は音にするだけ（chibi-yomi には読ませない）
+      await speakWithChibi(lastResult.text, lastResult.tokens, { onStatus });
     } else {
       const ys = tokensToYomiScript(lastResult.text, lastResult.tokens);
       if (!ys) throw new Error("読み上げる文がありません");

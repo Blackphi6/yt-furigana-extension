@@ -245,14 +245,14 @@
             <div class="speak-row">
               <label class="tts-engine-label">声
                 <select id="tts-engine">
-                  <option value="chibi">chibi-tts（速い・約10 MB）</option>
+                  <option value="chibi">chibi-tts（速い・約3 MB）</option>
                   <option value="kokoro">Kokoro（自然な声・約39 MB）</option>
                 </select>
               </label>
               <button type="button" id="speak-btn" class="speak-btn">読み上げる</button>
               <button type="button" id="copy-kana-btn" class="speak-btn">かなをコピー</button>
               <span class="speak-status" id="speak-status"></span>
-              <p class="hint speak-hint">ルビを付けると自動で読み上げます。候補を変えた時も、新しい読みで読み直します。声は2つのエンジンから選べて、どちらも読みは上の結果どおりに固定されます（TTS 側が漢字の読みを推測し直しません）。音声モデルはページを開いた時点で読み込み始め、ブラウザに保存されるので2回目以降は速くなります。音声はブラウザの中で生成し、サーバーには送りません。</p>
+              <p class="hint speak-hint">ルビを付けると自動で読み上げます。候補を変えた時も、新しい読みで読み直します。声は2つのエンジンから選べて、どちらも YomiScript と同じ分離で、読みは上の結果どおりに固定されます（TTS 側が漢字の読みを推測し直しません）。音声モデルはページを開いた時点で読み込み始め、ブラウザに保存されるので2回目以降は速くなります。音声はブラウザの中で生成し、サーバーには送りません。</p>
             </div>
             <div class="demo-quiz" id="demo-quiz" hidden>
               <h4 class="demo-quiz-title">あいまいな読み（3択）</h4>
@@ -457,7 +457,7 @@ curl -s https://yt-furigana-readings.onrender.com/v1/readings \
       </footer>
     </div>
     <script src="./home-metrics.js?v=20260812a" type="module"></script>
-    <script src="./reading-demo.js?v=20261225e" type="module"></script>
+    <script src="./reading-demo.js?v=20261225f" type="module"></script>
     <script type="module" src="./theme.js?v=20260806a"></script>
   </body>
 </html>

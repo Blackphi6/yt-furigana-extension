@@ -1,19 +1,25 @@
 /**
- * chibi-tts（Simulacra、Apache-2.0）によるブラウザ内読み上げ。
- * npm の chibi-runtime を CDN から読み込む。モデルは読み（chibi-yomi
- * 6.8 MB）と声（chibi-tts 3.1 MB）で約10 MB、Hugging Face から取得して
- * ランタイム自身が Cache Storage に保存する（2回目以降は取得なし）。
- * 合成は RTFx 57〜61（公表値）と非常に速い。
+ * chibi-tts（Simulacra、Apache-2.0）を「語り手」として使う読み上げ。
+ * YomiScript の分離と同じく、読みはデモ側が決めて layer 1（音素と
+ * 高さの列）で渡し、chibi-tts は音にするだけ。読みを決める
+ * chibi-yomi は読み込まないので、モデルは声の 3.1 MB だけになる。
+ * 読みの変換は chibi-reader.js（出現ごとの読み分けもそのまま効く）。
  *
- * 読みの決め方はデモ側が主導する: speak へ原文と一緒に、結果トークンの
- * 読みを words（[[表記, カタカナ読み], ...]）として渡すと、その語は
- * chibi-yomi の推測より優先される（実測: 春風 は素ではシュンプウ、
- * words で ハルカゼ を渡すとハルカゼになる）。同じ表記が2通りの読みで
- * 出る文では、先に出た方の読みが全体に効く（words の仕様上の限界）。
- * サーバーには何も送らない。
+ * npm の chibi-runtime を CDN から読み込む。モデルは Hugging Face
+ * から取得し、ランタイム自身が検証（SHA-256）して Cache Storage に
+ * 保存する（2回目以降は取得なし）。サーバーには何も送らない。
+ *
+ * アクセントは、変換側が核の情報を持たないため句ごとの平板型で
+ * 近似している（音素そのものは読みどおり）。
  */
+import { createDemoReader } from "./chibi-reader.js?v=20261225f";
+
 const RUNTIME_URL = "https://cdn.jsdelivr.net/npm/chibi-runtime@0.6.0/js/tts.mjs";
 const VOICE = "mio";
+
+// 読み上げ直前に、その結果の {text, tokens} をここへ差し替える
+const readerState = { text: "", tokens: [] };
+const demoReader = createDemoReader(readerState);
 
 let speakerPromise = null;
 let speakerReady = false;
@@ -48,7 +54,8 @@ function getSpeaker() {
   if (!speakerPromise) {
     speakerPromise = (async () => {
       const { load } = await import(RUNTIME_URL);
-      const speaker = await load("chibi-tts");
+      // reader を渡すと chibi-yomi は取得されない（声のモデルだけ）
+      const speaker = await load("chibi-tts", { reader: demoReader });
       speakerReady = true;
       return speaker;
     })();
@@ -57,32 +64,6 @@ function getSpeaker() {
     });
   }
   return speakerPromise;
-}
-
-/** ひらがな読みをカタカナへ（chibi-yomi の words はカタカナで受ける） */
-function toKatakana(reading) {
-  return String(reading || "").replace(/[ぁ-ん]/g, (c) =>
-    String.fromCharCode(c.charCodeAt(0) + 0x60)
-  );
-}
-
-/**
- * 結果トークンから chibi-tts の words を作る。読みのある語だけ、
- * 同じ表記は最初の出現を優先（出現ごとの読み分けは words ではできない）。
- */
-export function readingsToWords(tokens) {
-  const seen = new Set();
-  const words = [];
-  for (const t of tokens || []) {
-    const surface = String(t?.surface || "").trim();
-    const reading = toKatakana(t?.reading);
-    if (!surface || !/^[ァ-ヶー]+$/.test(reading)) continue;
-    if (seen.has(surface)) continue;
-    seen.add(surface);
-    words.push([surface, reading]);
-    if (words.length >= 64) break;
-  }
-  return words;
 }
 
 /** Float32 サンプルを 16bit PCM の WAV Blob にする */
@@ -132,24 +113,23 @@ function playBlob(blob) {
 }
 
 /**
- * 原文を、words で固定した読みで読み上げる。生成→再生まで面倒を見て、
- * 終わるか停止されるまで解決しない。
+ * 結果（原文とトークン）を、その読みのまま読み上げる。生成→再生まで
+ * 面倒を見て、終わるか停止されるまで解決しない。
  */
-export async function speakWithChibi(text, words, { onStatus = () => {} } = {}) {
+export async function speakWithChibi(text, tokens, { onStatus = () => {} } = {}) {
   const sentence = String(text || "").trim();
   if (!sentence) throw new Error("読み上げる文がありません");
   stopChibi();
   const my = session;
   busy = true;
   try {
-    if (!speakerReady) onStatus("音声モデルを読み込み中…（約10 MB・初回だけです）");
+    if (!speakerReady) onStatus("音声モデルを読み込み中…（約3 MB・初回だけです）");
     const speaker = await getSpeaker();
     if (my !== session) return;
+    readerState.text = sentence;
+    readerState.tokens = tokens || [];
     onStatus("音声を生成中…");
-    const { audio, sampleRate } = speaker.speak(sentence, {
-      voice: VOICE,
-      words
-    });
+    const { audio, sampleRate } = speaker.speak(sentence, { voice: VOICE });
     if (my !== session) return;
     onStatus("再生中…");
     await playBlob(floatToWavBlob(audio, sampleRate));
