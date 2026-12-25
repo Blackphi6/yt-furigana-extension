@@ -8,6 +8,13 @@
       name="description"
       content="YouTube / TVer 字幕にふりがなを重ねる非公式拡張。町中・表などの読み分けをブラウザで試せます。"
     />
+    <script type="importmap">
+      {
+        "imports": {
+          "@yomiscript/core": "https://cdn.jsdelivr.net/npm/@yomiscript/core@0.1.3/dist/index.js"
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -236,7 +243,7 @@
             <div class="speak-row">
               <button type="button" id="speak-btn" class="speak-btn">読み上げる（Kokoro）</button>
               <span class="speak-status" id="speak-status"></span>
-              <p class="hint speak-hint">読みは上の「かな通し」をそのまま使います（TTS が漢字の読みを推測し直しません）。音声はブラウザの中で生成し、サーバーには送りません。初回だけ音声モデルの読み込み（約90MB）があります。</p>
+              <p class="hint speak-hint">読みは上の「かな通し」をそのまま使います（TTS が漢字の読みを推測し直しません）。音声はブラウザの中で生成し、サーバーには送りません。初回だけ音声モデルの読み込みがあります。</p>
             </div>
             <div class="demo-quiz" id="demo-quiz" hidden>
               <h4 class="demo-quiz-title">あいまいな読み（3択）</h4>
@@ -441,7 +448,7 @@ curl -s https://yt-furigana-readings.onrender.com/v1/readings \
       </footer>
     </div>
     <script src="./home-metrics.js?v=20260812a" type="module"></script>
-    <script src="./reading-demo.js?v=20261225a" type="module"></script>
+    <script src="./reading-demo.js?v=20261225b" type="module"></script>
     <script type="module" src="./theme.js?v=20260806a"></script>
   </body>
 </html>

@@ -27,10 +27,11 @@ import {
   applyDemoContextReadings,
 } from "./context-reading-overlay.js?v=20260824d";
 import {
-  speakWithKokoro,
+  speakYomiScript,
   stopKokoro,
   isKokoroSpeaking,
-} from "./kokoro-tts.js?v=20261225a";
+} from "./kokoro-tts.js?v=20261225b";
+import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225b";
 
 const DEFAULT_API =
   (window.YT_FURIGANA_SITE && window.YT_FURIGANA_SITE.readingApiUrl) ||
@@ -1756,10 +1757,10 @@ speakBtn?.addEventListener("click", async () => {
     if (speakStatus) speakStatus.textContent = "止めました";
     return;
   }
-  const kana = lastResult
-    ? rebuildFullReading(lastResult.text, lastResult.tokens)
-    : "";
-  if (!kana) {
+  const ys = lastResult
+    ? tokensToYomiScript(lastResult.text, lastResult.tokens)
+    : null;
+  if (!ys) {
     if (speakStatus) {
       speakStatus.textContent = "まず「ルビを付ける」で読みを決めてください";
     }
@@ -1768,7 +1769,7 @@ speakBtn?.addEventListener("click", async () => {
   speakBusy = true;
   if (speakBtn) speakBtn.textContent = "止める";
   try {
-    await speakWithKokoro(kana, {
+    await speakYomiScript(ys, {
       onStatus: (s) => {
         if (speakStatus) speakStatus.textContent = s;
       }

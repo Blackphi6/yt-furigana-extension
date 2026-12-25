@@ -1,28 +1,32 @@
 /**
- * Kokoro-82M によるブラウザ内読み上げ（yomiscript.pages.dev と同じ方式）。
- * 読みはこのデモが決めた「かな通し」をそのまま渡すので、TTS 側が漢字の
- * 読みを推測し直すことはない。モデルは初回だけ CDN から読み込む
- * （約90MB、ブラウザにキャッシュされる）。サーバーには何も送らない。
+ * YomiScript + Kokoro-82M によるブラウザ内読み上げ。
+ * yomiscript.pages.dev と同じ構成（@yomiscript/kokoro + onnxruntime-web）。
+ * 読みはデモが決めた読みから組み立てた YomiScript をそのまま渡すので、
+ * TTS 側が漢字の読みを推測し直すことはない。モデルは初回だけ
+ * Hugging Face から読み込む（ブラウザにキャッシュされる）。
+ * サーバーには何も送らない。
  */
-const KOKORO_JS_CDN = "https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm";
-const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
-export const KOKORO_VOICE = "jf_alpha";
+const ORT_BASE = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+const KOKORO_URL =
+  "https://cdn.jsdelivr.net/npm/@yomiscript/kokoro@0.1.3/dist/index.js";
 
-let ttsPromise = null;
+let enginePromise = null;
 let audioEl = null;
 let pendingResolve = null;
-let speaking = false;
+let session = 0;
+let busy = false;
 
 export function isKokoroSpeaking() {
-  return speaking;
+  return busy;
 }
 
 export function stopKokoro() {
+  session++;
+  busy = false;
   if (audioEl) {
     audioEl.pause();
     audioEl = null;
   }
-  speaking = false;
   if (pendingResolve) {
     const resolve = pendingResolve;
     pendingResolve = null;
@@ -30,24 +34,59 @@ export function stopKokoro() {
   }
 }
 
-function loadTts(onStatus) {
-  if (!ttsPromise) {
-    ttsPromise = (async () => {
-      onStatus("音声モデルを読み込み中…（初回は約90MB、ブラウザに保存されます）");
-      const { KokoroTTS } = await import(KOKORO_JS_CDN);
-      const tts = await KokoroTTS.from_pretrained(MODEL_ID, {
-        dtype: "q8",
-        device: "wasm"
-      });
+function loadEngine(onStatus) {
+  if (!enginePromise) {
+    enginePromise = (async () => {
+      const K = await import(KOKORO_URL);
+      const ort = await import(`${ORT_BASE}ort.min.mjs`);
+      ort.env.wasm.wasmPaths = ORT_BASE;
+      ort.env.wasm.numThreads = crossOriginIsolated
+        ? Math.min(4, navigator.hardwareConcurrency || 1)
+        : 1;
+
+      // モデルの読み込み（進捗つき）。 .bin（声）は ArrayBuffer、
+      // それ以外は Uint8Array で渡す（本家デモの load と同じ）
+      const totals = {};
+      const gots = {};
+      let lastShown = -1;
+      const load = async (path) => {
+        const res = await fetch(K.KOKORO_MODELS_URL + path);
+        if (!res.ok) throw new Error(`${path}: ${res.status}`);
+        totals[path] = +res.headers.get("content-length") || 0;
+        const reader = res.body.getReader();
+        const parts = [];
+        gots[path] = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value);
+          gots[path] += value.length;
+          const totalMb = Object.values(totals).reduce((a, b) => a + b, 0) / 1e6;
+          const gotMb = Object.values(gots).reduce((a, b) => a + b, 0) / 1e6;
+          if (totalMb > 0 && Math.floor(gotMb) !== lastShown) {
+            lastShown = Math.floor(gotMb);
+            onStatus(
+              `音声モデルを読み込み中… ${gotMb.toFixed(0)} / ${totalMb.toFixed(0)} MB（初回だけです）`
+            );
+          }
+        }
+        const bytes = new Uint8Array(gots[path]);
+        parts.reduce((o, v) => (bytes.set(v, o), o + v.length), 0);
+        return path.endsWith(".bin") ? bytes.buffer : bytes;
+      };
+
+      const engine = new K.Engine(ort, load);
+      await engine.init({ suffix: K.W16, executionProviders: ["wasm"] });
+      await engine.synth("ja /a ↘/"); // 初回のセッション準備
       onStatus("音声モデルの準備ができました");
-      return tts;
+      return { K, engine };
     })();
-    // 読み込みに失敗したら、次回クリックでやり直せるよう promise を捨てる
-    ttsPromise.catch(() => {
-      ttsPromise = null;
+    // 失敗したら次回クリックでやり直せるよう promise を捨てる
+    enginePromise.catch(() => {
+      enginePromise = null;
     });
   }
-  return ttsPromise;
+  return enginePromise;
 }
 
 function playBlob(blob) {
@@ -69,30 +108,25 @@ function playBlob(blob) {
 }
 
 /**
- * かな文字列を文ごとに生成して順に再生する。再生が終わるか停止されるまで
- * 解決しない。生成・再生に失敗したら例外を投げる。
+ * YomiScript を読み上げる。生成→再生まで面倒を見て、終わるか
+ * 停止されるまで解決しない。
  */
-export async function speakWithKokoro(kanaText, { onStatus = () => {} } = {}) {
-  const text = String(kanaText || "").trim();
-  if (!text) throw new Error("読み上げる文がありません");
+export async function speakYomiScript(yomiScript, { onStatus = () => {} } = {}) {
+  const ys = String(yomiScript || "").trim();
+  if (!ys) throw new Error("読み上げる文がありません");
   stopKokoro();
-  speaking = true;
-  const tts = await loadTts(onStatus);
-  if (!speaking) return;
-  const parts = text.split(/(?<=[。！？!?])/).map((s) => s.trim()).filter(Boolean);
-  const chunks = parts.length > 0 ? parts : [text];
+  const my = session;
+  busy = true;
   try {
-    for (const chunk of chunks) {
-      if (!speaking) return;
-      onStatus("音声を生成中…");
-      const audio = await tts.generate(chunk, { voice: KOKORO_VOICE });
-      if (!speaking) return;
-      onStatus("再生中…");
-      await playBlob(await audio.toBlob());
-    }
-    onStatus("再生が終わりました");
+    const { K, engine } = await loadEngine(onStatus);
+    if (my !== session) return;
+    onStatus("音声を生成中…");
+    const { audio } = await engine.synth(ys);
+    if (my !== session) return;
+    onStatus("再生中…");
+    await playBlob(new Blob([K.wav(audio)], { type: "audio/wav" }));
+    if (my === session) onStatus("再生が終わりました");
   } finally {
-    speaking = false;
-    audioEl = null;
+    if (my === session) busy = false;
   }
 }
