@@ -26,6 +26,11 @@ import {
   DEMO_MANUAL_PHRASES,
   applyDemoContextReadings,
 } from "./context-reading-overlay.js?v=20260824d";
+import {
+  speakWithKokoro,
+  stopKokoro,
+  isKokoroSpeaking,
+} from "./kokoro-tts.js?v=20261225a";
 
 const DEFAULT_API =
   (window.YT_FURIGANA_SITE && window.YT_FURIGANA_SITE.readingApiUrl) ||
@@ -41,6 +46,8 @@ const errorEl = $("#error");
 const resultBlock = $("#result-block");
 const rubyOut = $("#ruby-out");
 const fullReading = $("#full-reading");
+const speakBtn = $("#speak-btn");
+const speakStatus = $("#speak-status");
 const resultBody = $("#result-body");
 const pinsEl = $("#reading-pins");
 const quizEl = $("#demo-quiz");
@@ -1738,6 +1745,41 @@ inputEl.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
     e.preventDefault();
     void runAnalyze();
+  }
+});
+
+// 読み上げ（Kokoro、ブラウザ内生成）。読みは表示中のかな通しをそのまま使う
+let speakBusy = false;
+speakBtn?.addEventListener("click", async () => {
+  if (speakBusy || isKokoroSpeaking()) {
+    stopKokoro();
+    if (speakStatus) speakStatus.textContent = "止めました";
+    return;
+  }
+  const kana = lastResult
+    ? rebuildFullReading(lastResult.text, lastResult.tokens)
+    : "";
+  if (!kana) {
+    if (speakStatus) {
+      speakStatus.textContent = "まず「ルビを付ける」で読みを決めてください";
+    }
+    return;
+  }
+  speakBusy = true;
+  if (speakBtn) speakBtn.textContent = "止める";
+  try {
+    await speakWithKokoro(kana, {
+      onStatus: (s) => {
+        if (speakStatus) speakStatus.textContent = s;
+      }
+    });
+  } catch (err) {
+    if (speakStatus) {
+      speakStatus.textContent = `読み上げに失敗: ${err?.message || err}`;
+    }
+  } finally {
+    speakBusy = false;
+    if (speakBtn) speakBtn.textContent = "読み上げる（Kokoro）";
   }
 });
 

@@ -30,7 +30,7 @@
     </script>
 
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./reading-demo.css?v=20260807a" />
+    <link rel="stylesheet" href="./reading-demo.css?v=20261225a" />
     <link rel="stylesheet" href="./home.css?v=20260812a" />
     <script src="./config.js"></script>
   </head>
@@ -233,6 +233,11 @@
             </p>
             <div class="ruby-out" id="ruby-out" lang="ja"></div>
             <p class="full-reading" id="full-reading"></p>
+            <div class="speak-row">
+              <button type="button" id="speak-btn" class="speak-btn">読み上げる（Kokoro）</button>
+              <span class="speak-status" id="speak-status"></span>
+              <p class="hint speak-hint">読みは上の「かな通し」をそのまま使います（TTS が漢字の読みを推測し直しません）。音声はブラウザの中で生成し、サーバーには送りません。初回だけ音声モデルの読み込み（約90MB）があります。</p>
+            </div>
             <div class="demo-quiz" id="demo-quiz" hidden>
               <h4 class="demo-quiz-title">あいまいな読み（3択）</h4>
               <p class="hint demo-quiz-lead">
@@ -436,7 +441,7 @@ curl -s https://yt-furigana-readings.onrender.com/v1/readings \
       </footer>
     </div>
     <script src="./home-metrics.js?v=20260812a" type="module"></script>
-    <script src="./reading-demo.js?v=20260824d" type="module"></script>
+    <script src="./reading-demo.js?v=20261225a" type="module"></script>
     <script type="module" src="./theme.js?v=20260806a"></script>
   </body>
 </html>
