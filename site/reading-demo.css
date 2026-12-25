@@ -703,3 +703,26 @@
 .speak-hint {
   margin-top: 6px;
 }
+
+/* 入力が変わって結果が古くなった時の表示 */
+.stale-note {
+  color: var(--vermilion-deep);
+  background: color-mix(in oklab, var(--vermilion) 8%, var(--paper));
+  border: 1px solid color-mix(in oklab, var(--vermilion) 25%, transparent);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9em;
+}
+.result-block.is-stale .ruby-out,
+.result-block.is-stale .full-reading {
+  opacity: 0.45;
+}
+.error-retry {
+  font: inherit;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}

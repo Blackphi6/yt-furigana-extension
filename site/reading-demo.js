@@ -30,7 +30,8 @@ import {
   speakYomiScript,
   stopKokoro,
   isKokoroSpeaking,
-} from "./kokoro-tts.js?v=20261225c";
+  preloadKokoro,
+} from "./kokoro-tts.js?v=20261225d";
 import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225c";
 
 const DEFAULT_API =
@@ -52,6 +53,9 @@ const rubyOut = $("#ruby-out");
 const fullReading = $("#full-reading");
 const speakBtn = $("#speak-btn");
 const speakStatus = $("#speak-status");
+const copyKanaBtn = $("#copy-kana-btn");
+const staleNote = $("#stale-note");
+const errorRetryBtn = $("#error-retry");
 const resultBody = $("#result-body");
 const pinsEl = $("#reading-pins");
 const quizEl = $("#demo-quiz");
@@ -62,6 +66,7 @@ const progressLabelEl = $("#analyze-progress-label");
 
 /** @type {{ text: string, tokens: any[] } | null} */
 let lastResult = null;
+let analyzedPins = "";
 const PICKER_ID = "demo-reading-picker";
 const PINS_STORAGE_KEY = "ytf_reading_pins";
 const OCCURRENCE_STORAGE_KEY = "ytf_reading_occurrence_overrides";
@@ -1057,6 +1062,10 @@ function renderQuiz(text, tokens) {
     quizListEl.innerHTML = "";
     return;
   }
+  const quizTitle = quizEl.querySelector(".demo-quiz-title");
+  if (quizTitle) {
+    quizTitle.textContent = `あいまいな読み（3択・${items.length}件）`;
+  }
   quizListEl.innerHTML = items
     .map((it) => {
       const conf =
@@ -1163,11 +1172,26 @@ function renderResult(text, data) {
     .join("");
   resultBlock.hidden = false;
   renderQuiz(displayText, tokens);
+  analyzedPins = pinsEl?.value || "";
+  syncStaleResult();
 }
 
-function showError(msg) {
+// 入力文や固定リストが結果と食い違ったら、古い結果だと分かるようにする
+function syncStaleResult() {
+  const stale = Boolean(
+    lastResult &&
+      !resultBlock.hidden &&
+      (inputEl.value !== lastResult.text ||
+        (pinsEl?.value || "") !== analyzedPins)
+  );
+  resultBlock.classList.toggle("is-stale", stale);
+  if (staleNote) staleNote.hidden = !stale;
+}
+
+function showError(msg, options = {}) {
   errorEl.hidden = !msg;
   errorEl.textContent = msg || "";
+  if (errorRetryBtn) errorRetryBtn.hidden = !(msg && options.retry);
 }
 
 /**
@@ -1514,6 +1538,9 @@ async function runAnalyze(options = {}) {
     }
     const data = await res.json();
     renderResult(text, data);
+    if (!options.fromPicker) {
+      resultBlock.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     statusEl.dataset.state = "ok";
     statusEl.textContent = `エンジン稼働中（${base}）`;
     ok = true;
@@ -1541,8 +1568,9 @@ async function runAnalyze(options = {}) {
     const isNetwork = /Failed to fetch|NetworkError|Load failed|AbortError/i.test(msg);
     showError(
       isNetwork
-        ? `リクエスト失敗: 接続できませんでした。\nRender 未デプロイ／スリープ中、またはローカルで npm run reading-engine を起動してください。`
-        : `リクエスト失敗: ${msg}`
+        ? "リクエスト失敗: 接続できませんでした。本命・予備の両方のエンジンに届きませんでした。"
+        : `リクエスト失敗: ${msg}`,
+      { retry: true }
     );
     resultBlock.hidden = true;
     await checkHealth();
@@ -1722,6 +1750,7 @@ $("#pin-clear")?.addEventListener("click", () => {
   occurrenceByText = {};
   savePinsToStorage();
   syncProposeButton();
+  syncStaleResult();
   showProposeStatus("");
 });
 $("#pin-propose")?.addEventListener("click", () => {
@@ -1811,6 +1840,34 @@ speakBtn?.addEventListener("click", () => {
   }
   clearTimeout(autoSpeakTimer);
   void startSpeak();
+});
+
+// 入力を始めたら音声モデルを裏で読み込んでおく（初回の自動読み上げを速くする）
+inputEl.addEventListener("focus", () => preloadKokoro(), { once: true });
+
+// 入力や固定リストが変わったら、表示中の結果が古いことを示す
+inputEl.addEventListener("input", syncStaleResult);
+pinsEl?.addEventListener("input", syncStaleResult);
+
+// 変換に失敗した時は、その場でもう一度試せる
+errorRetryBtn?.addEventListener("click", () => {
+  showError("");
+  void runAnalyze();
+});
+
+// かな通しをワンクリックでコピーする
+copyKanaBtn?.addEventListener("click", async () => {
+  const kana = fullReading?.textContent?.trim();
+  if (!kana) return;
+  try {
+    await navigator.clipboard.writeText(kana);
+    copyKanaBtn.textContent = "コピーしました";
+  } catch {
+    copyKanaBtn.textContent = "コピーできませんでした";
+  }
+  setTimeout(() => {
+    copyKanaBtn.textContent = "かなをコピー";
+  }, 1400);
 });
 
 loadPinsFromStorage();

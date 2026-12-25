@@ -230,9 +230,11 @@
           </div>
 
           <p class="error" id="error" hidden></p>
+          <button type="button" id="error-retry" class="error-retry" hidden>もう一度試す</button>
 
           <div class="result-block" id="result-block" hidden>
             <h3>ルビ結果</h3>
+            <p class="stale-note" id="stale-note" hidden>入力が変わっています。下の結果は前の文のものです。「ルビを付ける」でもう一度どうぞ。</p>
             <p class="hint result-edit-hint">
               <strong>直し方:</strong>
               1語はクリック、分割ミス（例: 大＋人気）は<strong>ドラッグでまとめて選択</strong>して読みを付けます。
@@ -242,6 +244,7 @@
             <p class="full-reading" id="full-reading"></p>
             <div class="speak-row">
               <button type="button" id="speak-btn" class="speak-btn">読み上げる（Kokoro）</button>
+              <button type="button" id="copy-kana-btn" class="speak-btn">かなをコピー</button>
               <span class="speak-status" id="speak-status"></span>
               <p class="hint speak-hint">ルビを付けると自動で読み上げます。候補を変えた時も、新しい読みで読み直します。読みは上の「かな通し」をそのまま使うので、TTS が漢字の読みを推測し直しません。音声はブラウザの中で生成し、サーバーには送りません。初回だけ音声モデルの読み込みがあります。</p>
             </div>
@@ -448,7 +451,7 @@ curl -s https://yt-furigana-readings.onrender.com/v1/readings \
       </footer>
     </div>
     <script src="./home-metrics.js?v=20260812a" type="module"></script>
-    <script src="./reading-demo.js?v=20261225c" type="module"></script>
+    <script src="./reading-demo.js?v=20261225d" type="module"></script>
     <script type="module" src="./theme.js?v=20260806a"></script>
   </body>
 </html>

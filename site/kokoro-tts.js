@@ -16,6 +16,11 @@ let pendingResolve = null;
 let session = 0;
 let busy = false;
 
+/** 入力し始めた時点で音声モデルを裏で読み込んでおく（初回の読み上げを速くする） */
+export function preloadKokoro() {
+  void getEngine().catch(() => {});
+}
+
 export function isKokoroSpeaking() {
   return busy;
 }
