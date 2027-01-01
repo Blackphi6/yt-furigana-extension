@@ -1,4 +1,8 @@
-import { kanaToLayer1, tokensToLayer1 } from "../site/chibi-reader.js";
+import {
+  createDemoReader,
+  kanaToLayer1,
+  tokensToLayer1
+} from "../site/chibi-reader.js";
 
 const sym = (layer) => layer.symbols.join(" ");
 
@@ -39,6 +43,21 @@ if (!sym(kanaToLayer1("ちぢむ、つづく。")).includes("ts u z u k u"))
     throw new Error("pitch length mismatch");
   if (layer.symbols[0] !== "<bos>" || layer.symbols.at(-1) !== "<eos>")
     throw new Error("bos/eos missing");
+}
+
+{
+  // frontend が文末に「。」を足して渡す場合でも、トークンの読みで
+  // 発話できること（「鉄穴流し」が「し」だけになった実例の回帰防止）
+  const state = {
+    text: "鉄穴流し",
+    tokens: [
+      { surface: "鉄穴流し", reading: "かんなながし", span: [0, 4] }
+    ]
+  };
+  const reader = createDemoReader(state);
+  const layer = JSON.parse(reader.read_layer1("鉄穴流し。"));
+  if (!layer.symbols.join(" ").includes("k a N n a n a g a sh i"))
+    throw new Error("appended-period sentence lookup failed");
 }
 
 console.log("chibi reader tests passed.");

@@ -235,9 +235,24 @@ export function createDemoReader(state) {
       const piece = String(sentence || "");
       try {
         const full = String(state.text || "");
-        const at = full.indexOf(piece);
+        // frontend は文末の句読点が無い文に「。」を足して渡してくる。
+        // そのままだと全体テキスト中で見つからず、漢字が読めない素の
+        // 変換に落ちてしまう（「鉄穴流し」が「し」だけになる実例）。
+        // 末尾の句読点を落とした形でも探す。
+        let at = full.indexOf(piece);
+        let matchLen = piece.length;
+        if (at < 0) {
+          const trimmed = piece.replace(/[。．、！？!?]+$/, "");
+          if (trimmed && trimmed !== piece) {
+            const tAt = full.indexOf(trimmed);
+            if (tAt >= 0) {
+              at = tAt;
+              matchLen = trimmed.length;
+            }
+          }
+        }
         if (at >= 0 && Array.isArray(state.tokens)) {
-          const end = at + piece.length;
+          const end = at + matchLen;
           const sliced = state.tokens
             .filter(
               (t) =>

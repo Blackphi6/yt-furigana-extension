@@ -12,7 +12,7 @@
  * アクセントは、変換側が核の情報を持たないため句ごとの平板型で
  * 近似している（音素そのものは読みどおり）。
  */
-import { createDemoReader } from "./chibi-reader.js?v=20261225f";
+import { createDemoReader } from "./chibi-reader.js?v=20270102a";
 
 const RUNTIME_URL = "https://cdn.jsdelivr.net/npm/chibi-runtime@0.6.0/js/tts.mjs";
 const VOICE = "mio";
