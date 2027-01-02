@@ -223,49 +223,162 @@ export function tokensToLayer1(text, tokens) {
 }
 
 /**
+ * フロントエンド（chibi-runtime）が read_layer1 に渡す断片は、元の
+ * テキストそのままではない（実測で確認した変換）:
+ * - 文末に句読点が無ければ「。」が足される（finished）
+ * - 空白の並びは半角スペース1つに潰され、行ごとに前後が詰められる
+ *   （sentences）
+ * - NFKC 正規化される（utterances）: 全角英数字→半角、半角カナ→
+ *   全角カナ、一部の互換漢字→標準字形、㈱→（株）のような展開も起きる
+ * そのまま indexOf で探すと見つからず、漢字を読めない素変換に落ちて
+ * 読みが欠ける（「鉄穴流し」が「し」だけ、全角数字や全角スペースを
+ * 含む文で語が消える、等の実例）。なので位置特定は、空白潰しと
+ * NFKC を位置対応つきで再現した正規化空間で行う。
+ * また断片は文の順に呼ばれるので、検索開始位置を前回の一致の続き
+ * から進める（同じ文が繰り返されても出現ごとに読み分けられる）。
+ * beginSpeak() は発話の開始時に検索位置を先頭へ戻す。
+ */
+const WS_RUN = /[\s﻿]+/g;
+
+/** 空白潰し→NFKC を位置対応つきで行う。対応が作れなければ null */
+function normalizeWithMap(text) {
+  const src = String(text || "");
+  // 1段目: 空白の並びを半角スペース1つに潰す（sentences と同じ）
+  let stage = "";
+  const startOf = new Array(src.length).fill(-1);
+  const endOf = new Array(src.length).fill(-1);
+  let i = 0;
+  while (i < src.length) {
+    if (/[\s﻿]/.test(src[i])) {
+      let j = i;
+      while (j < src.length && /[\s﻿]/.test(src[j])) j++;
+      const pos = stage.length;
+      stage += " ";
+      startOf[i] = pos;
+      endOf[i] = pos + 1;
+      for (let k = i + 1; k < j; k++) {
+        startOf[k] = pos + 1;
+        endOf[k] = pos + 1;
+      }
+      i = j;
+    } else {
+      startOf[i] = stage.length;
+      stage += src[i];
+      endOf[i] = stage.length;
+      i++;
+    }
+  }
+  // 2段目: NFKC（文字ごとに適用し、全体適用と一致するか検証する）
+  let norm = "";
+  const nStart = new Array(src.length);
+  const nEnd = new Array(src.length);
+  for (let k = 0; k < src.length; k++) {
+    const s = startOf[k];
+    const e = endOf[k];
+    if (s < 0 || e <= s) {
+      nStart[k] = nEnd[k] = norm.length;
+      continue;
+    }
+    const piece = stage.slice(s, e).normalize("NFKC");
+    nStart[k] = norm.length;
+    norm += piece;
+    nEnd[k] = norm.length;
+  }
+  if (norm !== stage.normalize("NFKC")) return null;
+  return { text: norm, startOf: nStart, endOf: nEnd };
+}
+
+/** 断片側の正規化（空白潰し→NFKC→前後を詰める。冪等） */
+function normalizePiece(text) {
+  return String(text || "")
+    .replace(WS_RUN, " ")
+    .normalize("NFKC")
+    .trim();
+}
+
+/** 元の span [s, e) を正規化空間の span へ写す */
+function mapSpan(map, s, e) {
+  let ns = -1;
+  let ne = -1;
+  for (let k = s; k < e; k++) {
+    if (map.endOf[k] > map.startOf[k]) {
+      if (ns < 0) ns = map.startOf[k];
+      ne = map.endOf[k];
+    }
+  }
+  if (ns < 0) {
+    ns = map.startOf[Math.min(s, map.startOf.length - 1)] || 0;
+    ne = ns;
+  }
+  return [ns, ne];
+}
+
+/**
  * chibi-runtime の Speaker に渡す reader。state（{text, tokens}）を
  * 読み上げ直前に差し替えることで、その結果の読みで発話させる。
- * read_layer1 に来る文（speak が分割した断片）は、全体テキスト中の
- * 位置を特定してトークンを切り出し、特定できなければ文自体を
- * かなとして変換する。
+ * read_layer1 に来る文（speak が分割した断片）は、正規化空間で
+ * 全体テキスト中の位置を特定してトークンを切り出し、特定できなけ
+ * れば文自体をかなとして変換する。
  */
 export function createDemoReader(state) {
+  let cache = null;
+  let searchFrom = 0;
+
+  function buildCache() {
+    const text = String(state.text || "");
+    const tokens = Array.isArray(state.tokens) ? state.tokens : [];
+    if (cache && cache.text === text && cache.tokens === tokens) return cache;
+    const map = normalizeWithMap(text);
+    cache = {
+      text,
+      tokens,
+      map,
+      normTokens: map
+        ? tokens
+            .filter((t) => t && Array.isArray(t.span))
+            .map((t) => ({ t, nspan: mapSpan(map, t.span[0], t.span[1]) }))
+        : []
+    };
+    return cache;
+  }
+
   return {
+    /** 発話の開始時に呼ぶ。断片の検索位置を先頭へ戻す */
+    beginSpeak() {
+      searchFrom = 0;
+    },
     read_layer1(sentence) {
       const piece = String(sentence || "");
       try {
-        const full = String(state.text || "");
-        // frontend は文末の句読点が無い文に「。」を足して渡してくる。
-        // そのままだと全体テキスト中で見つからず、漢字が読めない素の
-        // 変換に落ちてしまう（「鉄穴流し」が「し」だけになる実例）。
-        // 末尾の句読点を落とした形でも探す。
-        let at = full.indexOf(piece);
-        let matchLen = piece.length;
-        if (at < 0) {
-          const trimmed = piece.replace(/[。．、！？!?]+$/, "");
-          if (trimmed && trimmed !== piece) {
-            const tAt = full.indexOf(trimmed);
-            if (tAt >= 0) {
-              at = tAt;
-              matchLen = trimmed.length;
+        const c = buildCache();
+        if (c.map) {
+          const npiece = normalizePiece(piece);
+          const candidates = [npiece];
+          const stripped = npiece.replace(/[。．、！？!?…]+$/, "");
+          if (stripped && stripped !== npiece) candidates.push(stripped);
+          for (const cand of candidates) {
+            if (!cand) continue;
+            let at = c.map.text.indexOf(cand, searchFrom);
+            if (at < 0 && searchFrom > 0) at = c.map.text.indexOf(cand);
+            if (at < 0) continue;
+            const end = at + cand.length;
+            searchFrom = end;
+            // トークンの読みは、その語が断片の中で「始まる」断片に
+            // だけ付ける（長い文が文字数で二分されても二重に読まない）
+            const picked = [];
+            for (const { t, nspan } of c.normTokens) {
+              if (nspan[0] >= at && nspan[0] < end) {
+                picked.push({
+                  ...t,
+                  span: [
+                    Math.max(0, nspan[0] - at),
+                    Math.min(npiece.length, nspan[1] - at)
+                  ]
+                });
+              }
             }
+            return JSON.stringify(tokensToLayer1(npiece, picked));
           }
-        }
-        if (at >= 0 && Array.isArray(state.tokens)) {
-          const end = at + matchLen;
-          const sliced = state.tokens
-            .filter(
-              (t) =>
-                Array.isArray(t.span) && t.span[1] > at && t.span[0] < end
-            )
-            .map((t) => ({
-              ...t,
-              span: [
-                Math.max(0, t.span[0] - at),
-                Math.min(piece.length, t.span[1] - at)
-              ]
-            }));
-          return JSON.stringify(tokensToLayer1(piece, sliced));
         }
       } catch {
         // 位置が特定できない場合は下の素変換に落とす

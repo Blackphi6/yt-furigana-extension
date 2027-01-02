@@ -12,7 +12,7 @@
  * アクセントは、変換側が核の情報を持たないため句ごとの平板型で
  * 近似している（音素そのものは読みどおり）。
  */
-import { createDemoReader } from "./chibi-reader.js?v=20270102a";
+import { createDemoReader } from "./chibi-reader.js?v=20270102b";
 
 const RUNTIME_URL = "https://cdn.jsdelivr.net/npm/chibi-runtime@0.6.0/js/tts.mjs";
 const VOICE = "mio";
@@ -128,6 +128,7 @@ export async function speakWithChibi(text, tokens, { onStatus = () => {} } = {})
     if (my !== session) return;
     readerState.text = sentence;
     readerState.tokens = tokens || [];
+    demoReader.beginSpeak();
     onStatus("音声を生成中…");
     const { audio, sampleRate } = speaker.speak(sentence, { voice: VOICE });
     if (my !== session) return;

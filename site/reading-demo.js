@@ -37,7 +37,7 @@ import {
   stopChibi,
   isChibiSpeaking,
   preloadChibi,
-} from "./chibi-tts.js?v=20270102a";
+} from "./chibi-tts.js?v=20270102b";
 import { tokensToYomiScript } from "./kana-to-yomiscript.js?v=20261225c";
 
 const DEFAULT_API =
